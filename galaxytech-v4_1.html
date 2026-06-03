@@ -1,0 +1,4669 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title><title>GalaxyTech Demo | Portfolio Project</title></title>
+<meta name="description" content="گلکسی‌تک بهترین فروشگاه آنلاین قطعات کامپیوتر در ایران. خرید CPU اینتل و AMD، کارت گرافیک NVIDIA، مادربرد، رم DDR5 با گارانتی اصل.">
+<meta name="keywords" content="قطعات کامپیوتر, خرید CPU, کارت گرافیک, RTX 4090, Core i9, Ryzen 9, مادربرد, SSD, رم DDR5, گلکسی تک">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#8A2BE2">
+<link rel="canonical" href="https://galaxytech.ir/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://galaxytech.ir/">
+<meta property="og:title" content="گلکسی‌تک | فروشگاه قطعات کامپیوتر">
+<meta property="og:description" content="خرید آنلاین قطعات کامپیوتر با بهترین قیمت و گارانتی اصل">
+<meta property="og:locale" content="fa_IR">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Store","name":"گلکسی‌تک","url":"https://galaxytech.ir","description":"فروشگاه تخصصی قطعات کامپیوتر","telephone":"+98-21-12345678","email":"info@galaxytech.ir","address":{"@type":"PostalAddress","addressLocality":"تهران","addressCountry":"IR"}}
+</script>
+
+<!-- فونت فارسی وزیرمتن -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100;300;400;500;600;700;900&display=swap" rel="stylesheet">
+
+<!-- کتابخانه‌های مورد نیاز -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css"/>
+<script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+
+<style>
+/* ============================================
+   متغیرهای CSS - تم تاریک (پیش‌فرض)
+   ============================================ */
+:root {
+  --bg-primary: #0A0A0A;
+  --bg-secondary: #0F0F1A;
+  --bg-card: rgba(255,255,255,0.04);
+  --border-color: rgba(255,255,255,0.08);
+  --text-primary: #F0F0F0;
+  --text-secondary: rgba(240,240,240,0.6);
+  --accent-purple: #8A2BE2;
+  --accent-cyan: #00FFFF;
+  --accent-purple-glow: rgba(138,43,226,0.3);
+  --accent-cyan-glow: rgba(0,255,255,0.3);
+  --glass-bg: rgba(255,255,255,0.04);
+  --glass-border: rgba(255,255,255,0.1);
+  --shadow-neon-purple: 0 0 20px rgba(138,43,226,0.4);
+  --shadow-neon-cyan: 0 0 20px rgba(0,255,255,0.4);
+  --transition: all 1s cubic-bezier(0.4,0,0.2,1);
+}
+
+/* تم روشن */
+body.light-mode {
+  --bg-primary: #F0F0F5;
+  --bg-secondary: #E8E8F0;
+  --bg-card: rgba(0,0,0,0.04);
+  --border-color: rgba(0,0,0,0.08);
+  --text-primary: #1A1A2E;
+  --text-secondary: rgba(26,26,46,0.6);
+  --glass-bg: rgba(255,255,255,0.6);
+  --glass-border: rgba(0,0,0,0.1);
+  --shadow-neon-purple: 0 0 20px rgba(138,43,226,0.2);
+  --shadow-neon-cyan: 0 0 20px rgba(0,200,200,0.2);
+}
+
+/* ============================================
+   ریست و استایل پایه
+   ============================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Vazirmatn', sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  transition: var(--transition);
+  overflow-x: hidden;
+  direction: rtl;
+}
+
+/* کرسر سفارشی */
+* { cursor: none !important; }
+#custom-cursor {
+  position: fixed;
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  background: var(--accent-cyan);
+  pointer-events: none;
+  z-index: 99999;
+  transform: translate(-50%,-50%);
+  transition: width .2s, height .2s, background .2s;
+  box-shadow: 0 0 10px var(--accent-cyan);
+}
+#cursor-trail {
+  position: fixed;
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  border: 1px solid var(--accent-purple);
+  pointer-events: none;
+  z-index: 99998;
+  transform: translate(-50%,-50%);
+  transition: all .15s ease-out;
+}
+
+/* ============================================
+   کانواس ذرات پس‌زمینه
+   ============================================ */
+#particles-canvas {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ============================================
+   هدر ناوبری
+   ============================================ */
+#main-nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  padding: 20px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transform: translateY(-100%);
+  transition: all .6s cubic-bezier(0.4,0,0.2,1);
+  background: rgba(10,10,10,0.7);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--glass-border);
+}
+#main-nav.visible { transform: translateY(0); }
+body.light-mode #main-nav { background: rgba(240,240,245,0.8); }
+
+.nav-logo {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 1.4rem; font-weight: 900;
+  background: linear-gradient(135deg, var(--accent-purple), var(--accent-cyan));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: logoPulse 2s ease-in-out infinite;
+}
+.nav-logo .logo-icon {
+  width: 36px; height: 36px;
+  animation: logoSpin 8s linear infinite;
+  filter: drop-shadow(0 0 8px var(--accent-purple));
+}
+@keyframes logoPulse {
+  0%,100% { filter: drop-shadow(0 0 5px var(--accent-purple)); }
+  50% { filter: drop-shadow(0 0 20px var(--accent-cyan)); }
+}
+@keyframes logoSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.nav-links {
+  display: flex; gap: 30px; list-style: none;
+}
+.nav-links a {
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: .9rem;
+  transition: color .3s;
+  position: relative;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px; left: 0; right: 0;
+  height: 2px;
+  background: var(--accent-cyan);
+  transform: scaleX(0);
+  transition: transform .3s;
+}
+.nav-links a:hover { color: var(--text-primary); }
+.nav-links a:hover::after { transform: scaleX(1); }
+
+.nav-actions {
+  display: flex; align-items: center; gap: 16px;
+}
+.nav-btn {
+  background: none; border: none;
+  color: var(--text-secondary);
+  font-size: 1.2rem;
+  position: relative;
+  padding: 6px;
+  transition: color .3s;
+}
+.nav-btn:hover { color: var(--accent-cyan); }
+.nav-badge {
+  position: absolute;
+  top: -2px; left: -2px;
+  background: var(--accent-purple);
+  color: white;
+  font-size: .65rem;
+  width: 16px; height: 16px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Vazirmatn', sans-serif;
+}
+#theme-toggle {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  color: var(--text-primary);
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-family: 'Vazirmatn', sans-serif;
+  font-size: .8rem;
+  transition: all .3s;
+}
+#theme-toggle:hover {
+  background: var(--accent-purple);
+  color: white;
+  border-color: var(--accent-purple);
+}
+
+/* منوی موبایل */
+#mobile-menu-btn {
+  display: none;
+  flex-direction: column; gap: 5px;
+  background: none; border: none; padding: 8px;
+}
+#mobile-menu-btn span {
+  display: block; width: 24px; height: 2px;
+  background: var(--text-primary);
+  transition: all .3s;
+}
+#mobile-menu {
+  display: none;
+  position: fixed;
+  top: 70px; left: 0; right: 0;
+  background: rgba(10,10,10,0.95);
+  backdrop-filter: blur(20px);
+  padding: 20px;
+  z-index: 999;
+  border-bottom: 1px solid var(--glass-border);
+}
+#mobile-menu.open { display: block; }
+#mobile-menu a {
+  display: block;
+  padding: 14px;
+  color: var(--text-primary);
+  text-decoration: none;
+  border-bottom: 1px solid var(--glass-border);
+  font-size: 1rem;
+}
+
+/* ============================================
+   بخش Hero - منظومه سه‌بعدی
+   ============================================ */
+#hero {
+  position: relative;
+  width: 100%; height: 100vh;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+  z-index: 1;
+}
+
+#solar-canvas {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  z-index: 2;
+}
+
+/* کانواس ۲D برای موبایل */
+#solar-canvas-2d {
+  display: none;
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  z-index: 2;
+}
+
+.hero-text {
+  position: relative;
+  z-index: 3;
+  text-align: center;
+  pointer-events: none;
+}
+.hero-title {
+  font-size: clamp(2rem, 6vw, 5rem);
+  font-weight: 900;
+  background: linear-gradient(135deg, var(--accent-purple), var(--accent-cyan), #fff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1.2;
+  margin-bottom: 16px;
+  text-shadow: none;
+}
+.hero-sub {
+  font-size: clamp(.9rem, 2vw, 1.2rem);
+  color: var(--text-secondary);
+  margin-bottom: 32px;
+}
+.hero-cta {
+  display: inline-flex; gap: 16px; flex-wrap: wrap; justify-content: center;
+  pointer-events: all;
+}
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent-purple), var(--accent-cyan));
+  color: white;
+  border: none;
+  padding: 14px 32px;
+  border-radius: 30px;
+  font-family: 'Vazirmatn', sans-serif;
+  font-size: 1rem; font-weight: 600;
+  transition: all .3s;
+  box-shadow: 0 0 30px var(--accent-purple-glow);
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 50px var(--accent-purple-glow), var(--shadow-neon-cyan);
+}
+.btn-outline {
+  background: var(--glass-bg);
+  color: var(--text-primary);
+  border: 1px solid var(--glass-border);
+  padding: 14px 32px;
+  border-radius: 30px;
+  font-family: 'Vazirmatn', sans-serif;
+  font-size: 1rem;
+  backdrop-filter: blur(10px);
+  transition: all .3s;
+}
+.btn-outline:hover {
+  border-color: var(--accent-cyan);
+  color: var(--accent-cyan);
+  box-shadow: var(--shadow-neon-cyan);
+}
+
+/* Tooltip سیاره */
+#planet-tooltip {
+  position: fixed;
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  padding: 10px 16px;
+  color: var(--text-primary);
+  font-size: .85rem;
+  pointer-events: none;
+  z-index: 100;
+  transform: translate(-50%,-130%);
+  opacity: 0;
+  transition: opacity .2s;
+  white-space: nowrap;
+  box-shadow: var(--shadow-neon-cyan);
+}
+#planet-tooltip.visible { opacity: 1; }
+
+/* ============================================
+   سکشن محصولات
+   ============================================ */
+#products {
+  position: relative;
+  z-index: 1;
+  padding: 80px 40px;
+}
+.section-title {
+  text-align: center;
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  font-weight: 900;
+  margin-bottom: 16px;
+  background: linear-gradient(135deg, var(--accent-purple), var(--accent-cyan));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.section-sub {
+  text-align: center;
+  color: var(--text-secondary);
+  margin-bottom: 48px;
+  font-size: 1rem;
+}
+
+/* فیلترهای دسته‌بندی */
+.filter-bar {
+  display: flex; flex-wrap: wrap; gap: 12px;
+  justify-content: center;
+  margin-bottom: 24px;
+}
+.search-wrapper {
+  position: relative;
+  margin-bottom: 32px;
+  max-width: 400px;
+  margin-inline: auto;
+}
+.search-wrapper input {
+  width: 100%;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(20px);
+  color: var(--text-primary);
+  padding: 14px 48px 14px 20px;
+  border-radius: 30px;
+  font-family: 'Vazirmatn', sans-serif;
+  font-size: .95rem;
+  outline: none;
+  transition: border-color .3s, box-shadow .3s;
+}
+.search-wrapper input:focus {
+  border-color: var(--accent-cyan);
+  box-shadow: var(--shadow-neon-cyan);
+}
+.search-wrapper input::placeholder { color: var(--text-secondary); }
+.search-icon {
+  position: absolute;
+  left: 16px; top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-secondary);
+  font-size: 1.1rem;
+}
+
+.filter-btn {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  color: var(--text-secondary);
+  padding: 8px 20px;
+  border-radius: 20px;
+  font-family: 'Vazirmatn', sans-serif;
+  font-size: .85rem;
+  transition: all .3s;
+  position: relative;
+  overflow: hidden;
+}
+.filter-btn::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 0; height: 2px;
+  background: var(--accent-cyan);
+  transition: width .3s;
+}
+.filter-btn:hover::after, .filter-btn.active::after { width: 100%; }
+.filter-btn.active {
+  border-color: var(--accent-cyan);
+  color: var(--accent-cyan);
+  box-shadow: var(--shadow-neon-cyan);
+}
+
+/* گرید محصولات */
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* کارت محصول */
+.product-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  overflow: hidden;
+  transition: transform .4s, box-shadow .4s;
+  position: relative;
+  cursor: pointer !important;
+}
+.product-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 20px 60px rgba(138,43,226,0.2), 0 0 30px rgba(0,255,255,0.1);
+  border-color: rgba(0,255,255,0.3);
+}
+/* حالت فوکوس */
+.product-card.focused {
+  transform: scale(1.1) !important;
+  z-index: 50;
+  box-shadow: 0 40px 100px rgba(138,43,226,0.4), 0 0 60px rgba(0,255,255,0.3) !important;
+}
+body.has-focus #products::before {
+  content: '';
+  position: fixed;
+  inset: 0; z-index: 49;
+  background: rgba(0,0,0,0.7);
+  pointer-events: none;
+}
+
+.card-header {
+  position: relative;
+  height: 160px;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--bg-secondary);
+  font-size: 4rem;
+  overflow: hidden;
+}
+.card-header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, var(--card-glow, rgba(138,43,226,0.2)) 0%, transparent 70%);
+}
+
+/* نشانگر LED موجودی */
+.stock-indicator {
+  position: absolute;
+  top: 12px; right: 12px;
+  width: 10px; height: 10px;
+  border-radius: 50%;
+}
+.stock-indicator.in-stock {
+  background: #00FF88;
+  box-shadow: 0 0 8px #00FF88;
+  animation: ledPulse 2s ease-in-out infinite;
+}
+.stock-indicator.low-stock {
+  background: #FF8800;
+  box-shadow: 0 0 8px #FF8800;
+  animation: ledPulse 1.2s ease-in-out infinite;
+}
+.stock-indicator.out-stock {
+  background: #FF3366;
+  box-shadow: 0 0 8px #FF3366;
+}
+@keyframes ledPulse {
+  0%,100% { opacity: 1; transform: scale(1); }
+  50% { opacity: .5; transform: scale(.8); }
+}
+
+/* دکمه‌های کارت */
+.card-actions {
+  position: absolute;
+  top: 12px; left: 12px;
+  display: flex; gap: 8px;
+}
+.card-action-btn {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: rgba(0,0,0,0.5);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--glass-border);
+  color: var(--text-secondary);
+  display: flex; align-items: center; justify-content: center;
+  font-size: .85rem;
+  transition: all .3s;
+}
+.card-action-btn:hover { color: var(--accent-cyan); border-color: var(--accent-cyan); }
+.card-action-btn.liked { color: #FF3366 !important; }
+.card-action-btn.compare-active { color: var(--accent-purple) !important; border-color: var(--accent-purple) !important; }
+
+.card-body { padding: 20px; }
+.card-category {
+  font-size: .75rem;
+  color: var(--accent-cyan);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+}
+.card-name {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: var(--text-primary);
+}
+.card-specs {
+  font-size: .8rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: 12px;
+}
+.card-extra {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height .4s;
+  font-size: .8rem;
+  color: var(--text-secondary);
+}
+.product-card.focused .card-extra { max-height: 100px; }
+
+.card-footer {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 20px 20px;
+}
+.card-price {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--accent-cyan);
+}
+.card-price span {
+  font-size: .75rem;
+  color: var(--text-secondary);
+  font-weight: 400;
+}
+.add-to-cart-btn {
+  background: linear-gradient(135deg, var(--accent-purple), var(--accent-cyan));
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 15px;
+  font-family: 'Vazirmatn', sans-serif;
+  font-size: .8rem;
+  font-weight: 600;
+  transition: all .3s;
+}
+.add-to-cart-btn:hover {
+  transform: scale(1.05);
+  box-shadow: var(--shadow-neon-purple);
+}
+
+/* دکمه‌های خاص */
+.benchmark-btn {
+  background: rgba(0,255,0,0.1);
+  border: 1px solid rgba(0,255,0,0.3);
+  color: #00FF88;
+  padding: 5px 12px;
+  border-radius: 10px;
+  font-family: 'Vazirmatn', sans-serif;
+  font-size: .75rem;
+  transition: all .3s;
+}
+.benchmark-btn:hover { background: rgba(0,255,0,0.2); box-shadow: 0 0 10px rgba(0,255,0,0.3); }
+.view360-btn {
+  background: rgba(138,43,226,0.1);
+  border: 1px solid rgba(138,43,226,0.3);
+  color: var(--accent-purple);
+  padding: 5px 12px;
+  border-radius: 10px;
+  font-family: 'Vazirmatn', sans-serif;
+  font-size: .75rem;
+  transition: all .3s;
+}
+.view360-btn:hover { background: rgba(138,43,226,0.2); }
+
+/* ============================================
+   سکشن راهنمای اسمبل - Timeline
+   ============================================ */
+#assembly-guide {
+  position: relative; z-index: 1;
+  padding: 80px 40px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+.timeline {
+  position: relative;
+  padding-right: 40px;
+}
+.timeline::before {
+  content: '';
+  position: absolute;
+  right: 10px; top: 0; bottom: 0;
+  width: 2px;
+  background: var(--glass-border);
+}
+.timeline-progress {
+  position: absolute;
+  right: 10px; top: 0;
+  width: 2px; height: 0;
+  background: linear-gradient(to bottom, var(--accent-purple), var(--accent-cyan));
+  box-shadow: 0 0 10px var(--accent-cyan);
+  transition: height .1s;
+}
+.timeline-item {
+  position: relative;
+  padding: 0 30px 50px 0;
+  opacity: 0;
+  transform: translateX(30px);
+}
+.timeline-dot {
+  position: absolute;
+  right: -5px; top: 6px;
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  background: var(--bg-primary);
+  border: 2px solid var(--glass-border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: .7rem;
+  transition: all .4s;
+  z-index: 1;
+}
+.timeline-item.active .timeline-dot {
+  border-color: var(--accent-cyan);
+  box-shadow: 0 0 15px var(--accent-cyan);
+  background: var(--accent-cyan);
+  color: #000;
+}
+.timeline-content {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  padding: 20px;
+}
+.timeline-step {
+  font-size: .75rem;
+  color: var(--accent-purple);
+  margin-bottom: 6px;
+}
+.timeline-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.timeline-desc {
+  font-size: .85rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  
+}
+
+/* ============================================
+   فوتر
+   ============================================ */
+#footer {
+  position: relative;
+  z-index: 1;
+  padding: 60px 40px 210px;
+  border-top: 1px solid var(--glass-border);
+  overflow: hidden;
+}
+
+/* ============ منظومه شمسی فوتر ============ */
+#footer-solar-wrap {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 210px;
+  pointer-events: none;
+  overflow: hidden;
+}
+#footer-solar-canvas {
+  display: block;
+  position: absolute;
+  bottom: 0; left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  height: 210px;
+}
+#stars-canvas {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+.footer-content {
+  position: relative; z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 40px;
+  margin-bottom: 40px;
+}
+.footer-brand .logo-text {
+  font-size: 1.5rem;
+  font-weight: 900;
+  background: linear-gradient(135deg, var(--accent-purple), var(--accent-cyan));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 12px;
+}
+.footer-brand p {
+  color: var(--text-secondary);
+  font-size: .85rem;
+  line-height: 1.7;
+}
+.footer-links h4 {
+  font-size: .9rem;
+  font-weight: 700;
+  margin-bottom: 16px;
+  color: var(--accent-cyan);
+}
+.footer-links ul { list-style: none; }
+.footer-links li { margin-bottom: 8px; }
+.footer-links a {
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: .85rem;
+  transition: color .3s;
+}
+.footer-links a:hover { color: var(--text-primary); }
+.footer-bottom {
+  position: relative; z-index: 1;
+  text-align: center;
+  padding-top: 30px;
+  border-top: 1px solid var(--glass-border);
+  color: var(--text-secondary);
+  font-size: .8rem;
+}
+
+/* ============================================
+   دکمه‌های شناور
+   ============================================ */
+#floating-builder {
+  position: fixed;
+  bottom: 100px; left: 24px;
+  z-index: 200;
+  background: linear-gradient(135deg, var(--accent-purple), var(--accent-cyan));
+  color: white;
+  border: none;
+  padding: 14px 20px;
+  border-radius: 30px;
+  font-family: 'Vazirmatn', sans-serif;
+  font-size: .9rem;
+  font-weight: 600;
+  box-shadow: 0 10px 30px var(--accent-purple-glow);
+  transition: all .3s;
+  display: flex; align-items: center; gap: 8px;
+}
+#floating-builder:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 20px 50px var(--accent-purple-glow);
+}
+#chatbot-btn {
+  position: fixed;
+  bottom: 30px; left: 24px;
+  z-index: 200;
+  width: 56px; height: 56px;
+  border-radius: 50%;
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--accent-cyan);
+  color: var(--accent-cyan);
+  font-size: 1.4rem;
+  box-shadow: var(--shadow-neon-cyan);
+  transition: all .3s;
+  display: flex; align-items: center; justify-content: center;
+}
+#chatbot-btn:hover { transform: scale(1.1); }
+
+/* ============================================
+   مودال‌ها
+   ============================================ */
+.modal-overlay {
+  position: fixed;
+  inset: 0; z-index: 500;
+  background: rgba(0,0,0,0.85);
+  backdrop-filter: blur(10px);
+  display: none; align-items: center; justify-content: center;
+  padding: 20px;
+}
+.modal-overlay.open { display: flex; }
+.modal-box {
+  background: var(--bg-secondary);
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+  width: 100%;
+  max-width: 700px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 36px;
+  position: relative;
+}
+.modal-close {
+  position: absolute;
+  top: 16px; left: 16px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  color: var(--text-primary);
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  font-size: 1rem;
+  display: flex; align-items: center; justify-content: center;
+  transition: all .3s;
+}
+.modal-close:hover { background: #FF3366; color: white; border-color: #FF3366; }
+.modal-title {
+  font-size: 1.5rem;
+  font-weight: 900;
+  margin-bottom: 8px;
+  background: linear-gradient(135deg, var(--accent-purple), var(--accent-cyan));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.modal-sub {
+  color: var(--text-secondary);
+  font-size: .9rem;
+  margin-bottom: 28px;
+}
+
+/* ============================================
+   ویزارد PC Builder
+   ============================================ */
+.builder-steps {
+  display: flex; gap: 8px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+.builder-step-dot {
+  padding: 6px 14px;
+  border-radius: 15px;
+  font-size: .75rem;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  color: var(--text-secondary);
+  transition: all .3s;
+}
+.builder-step-dot.active {
+  background: var(--accent-purple);
+  border-color: var(--accent-purple);
+  color: white;
+}
+.builder-step-dot.done {
+  background: var(--accent-cyan);
+  border-color: var(--accent-cyan);
+  color: #000;
+}
+.builder-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.builder-option {
+  background: var(--glass-bg);
+  border: 2px solid var(--glass-border);
+  border-radius: 14px;
+  padding: 16px;
+  cursor: pointer !important;
+  transition: all .3s;
+}
+.builder-option:hover { border-color: var(--accent-cyan); }
+.builder-option.selected {
+  border-color: var(--accent-purple);
+  background: rgba(138,43,226,0.1);
+  box-shadow: 0 0 20px var(--accent-purple-glow);
+}
+.builder-option .opt-name { font-weight: 700; font-size: .9rem; margin-bottom: 4px; }
+.builder-option .opt-price { color: var(--accent-cyan); font-size: .85rem; }
+.builder-option .opt-socket { color: var(--text-secondary); font-size: .75rem; }
+
+.compat-indicator {
+  padding: 12px 16px;
+  border-radius: 12px;
+  margin-bottom: 16px;
+  font-size: .85rem;
+  display: none;
+}
+.compat-indicator.ok { background: rgba(0,255,136,0.1); border: 1px solid rgba(0,255,136,0.3); color: #00FF88; }
+.compat-indicator.err { background: rgba(255,51,102,0.1); border: 1px solid rgba(255,51,102,0.3); color: #FF3366; }
+
+.builder-total {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 14px;
+  padding: 16px;
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 16px;
+}
+.builder-total-label { color: var(--text-secondary); font-size: .9rem; }
+.builder-total-price { font-size: 1.4rem; font-weight: 900; color: var(--accent-cyan); }
+
+/* ============================================
+   چت‌بات
+   ============================================ */
+#chatbox {
+  position: fixed;
+  bottom: 95px; left: 24px;
+  z-index: 300;
+  width: 320px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  overflow: hidden;
+  display: none;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5), var(--shadow-neon-cyan);
+}
+#chatbox.open { display: flex; flex-direction: column; }
+.chatbox-header {
+  padding: 14px 16px;
+  background: linear-gradient(135deg, var(--accent-purple), var(--accent-cyan));
+  display: flex; align-items: center; gap: 10px;
+}
+.chatbox-header span { font-weight: 700; font-size: .9rem; }
+.chatbox-status { font-size: .75rem; opacity: .8; margin-right: auto; }
+#chatbox-close { background: none; border: none; color: white; font-size: 1rem; }
+.chatbox-msgs {
+  flex: 1;
+  max-height: 300px;
+  overflow-y: auto;
+  padding: 16px;
+  display: flex; flex-direction: column; gap: 12px;
+}
+.chat-msg {
+  max-width: 85%;
+  padding: 10px 14px;
+  border-radius: 14px;
+  font-size: .85rem;
+  line-height: 1.6;
+}
+.chat-msg.bot {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 14px 14px 14px 4px;
+  align-self: flex-start;
+}
+.chat-msg.user {
+  background: var(--accent-purple);
+  color: white;
+  align-self: flex-end;
+  border-radius: 14px 14px 4px 14px;
+}
+.chatbox-quick {
+  padding: 10px 16px;
+  display: flex; flex-wrap: wrap; gap: 6px;
+  border-top: 1px solid var(--glass-border);
+}
+.quick-btn {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  color: var(--text-primary);
+  padding: 6px 12px;
+  border-radius: 12px;
+  font-family: 'Vazirmatn', sans-serif;
+  font-size: .75rem;
+  cursor: pointer !important;
+  transition: all .3s;
+}
+.quick-btn:hover { border-color: var(--accent-cyan); color: var(--accent-cyan); }
+.chatbox-input {
+  padding: 10px 16px;
+  display: flex; gap: 8px;
+  border-top: 1px solid var(--glass-border);
+}
+.chatbox-input input {
+  flex: 1;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  color: var(--text-primary);
+  padding: 8px 12px;
+  border-radius: 12px;
+  font-family: 'Vazirmatn', sans-serif;
+  font-size: .8rem;
+  outline: none;
+}
+.chatbox-input button {
+  background: var(--accent-purple);
+  border: none; color: white;
+  padding: 8px 14px;
+  border-radius: 12px;
+  font-family: 'Vazirmatn', sans-serif;
+  font-size: .8rem;
+}
+
+/* ============================================
+   مقایسه‌گر
+   ============================================ */
+#compare-bar {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  z-index: 400;
+  background: var(--bg-secondary);
+  border-top: 1px solid var(--glass-border);
+  padding: 16px 24px;
+  transform: translateY(100%);
+  transition: transform .4s;
+  display: flex; align-items: center; gap: 16px;
+  backdrop-filter: blur(20px);
+}
+#compare-bar.visible { transform: translateY(0); }
+.compare-items { display: flex; gap: 12px; flex: 1; flex-wrap: wrap; }
+.compare-item-chip {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 10px;
+  padding: 6px 12px;
+  font-size: .8rem;
+  display: flex; align-items: center; gap: 8px;
+}
+.compare-item-chip button { background: none; border: none; color: #FF3366; font-size: .8rem; }
+#do-compare-btn {
+  background: linear-gradient(135deg, var(--accent-purple), var(--accent-cyan));
+  color: white; border: none;
+  padding: 10px 20px;
+  border-radius: 15px;
+  font-family: 'Vazirmatn', sans-serif;
+  font-size: .85rem;
+  font-weight: 600;
+}
+#compare-table { overflow-x: auto; margin-top: 24px; }
+#compare-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .85rem;
+}
+#compare-table th, #compare-table td {
+  padding: 12px 16px;
+  text-align: right;
+  border-bottom: 1px solid var(--glass-border);
+}
+#compare-table th {
+  color: var(--accent-cyan);
+  font-weight: 700;
+}
+#compare-table tr:last-child td { border-bottom: none; }
+
+/* ============================================
+   بنچمارک ترمینال
+   ============================================ */
+#benchmark-modal .modal-box { max-width: 550px; }
+#terminal {
+  background: #000;
+  border: 1px solid #00FF00;
+  border-radius: 10px;
+  padding: 16px;
+  font-family: monospace;
+  font-size: .8rem;
+  height: 280px;
+  overflow-y: auto;
+  color: #00FF00;
+  margin-bottom: 16px;
+}
+.terminal-line { margin-bottom: 4px; }
+.terminal-line .prompt { color: #00FFFF; }
+#benchmark-score {
+  display: none;
+  text-align: center;
+  padding: 20px;
+}
+#benchmark-score .score-num {
+  font-size: 3rem;
+  font-weight: 900;
+  color: var(--accent-cyan);
+}
+#benchmark-score .score-label { color: var(--text-secondary); }
+
+/* ============================================
+   ویوئر ۳۶۰ درجه
+   ============================================ */
+#view360-modal .modal-box { max-width: 500px; }
+#viewer360 {
+  width: 100%;
+  height: 300px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--bg-primary);
+  display: flex; align-items: center; justify-content: center;
+  user-select: none;
+  margin-bottom: 16px;
+  position: relative;
+}
+#viewer360 canvas {
+  width: 100%; height: 100%;
+}
+.viewer-hint {
+  position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%);
+  background: rgba(0,0,0,0.6);
+  color: white; font-size: .75rem;
+  padding: 6px 12px; border-radius: 10px;
+}
+
+/* ============================================
+   نوتیفیکیشن‌ها
+   ============================================ */
+.notification {
+  position: fixed;
+  top: 100px; left: 50%; transform: translateX(-50%) translateY(-20px);
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  border-radius: 14px;
+  padding: 12px 24px;
+  font-size: .9rem;
+  z-index: 9000;
+  opacity: 0;
+  transition: all .3s;
+  pointer-events: none;
+  white-space: nowrap;
+}
+.notification.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ============================================
+   انیمیشن سبد خرید - پاربولیک
+   ============================================ */
+.cart-fly {
+  position: fixed;
+  z-index: 9999;
+  font-size: 2rem;
+  pointer-events: none;
+  transition: none;
+}
+
+/* قلب شناور */
+.floating-heart {
+  position: fixed;
+  z-index: 9999;
+  color: #FF3366;
+  font-size: 1.2rem;
+  pointer-events: none;
+  animation: floatHeart .8s ease-out forwards;
+}
+@keyframes floatHeart {
+  0% { opacity: 1; transform: translateY(0) scale(1); }
+  100% { opacity: 0; transform: translateY(-60px) scale(1.5); }
+}
+
+/* ============================================
+   اسکرول‌بار سفارشی
+   ============================================ */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-primary); }
+::-webkit-scrollbar-thumb {
+  background: var(--accent-purple);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--accent-cyan); }
+
+/* ============================================
+   ریسپانسیو
+   ============================================ */
+@media (max-width: 768px) {
+  #main-nav { padding: 12px 20px; }
+  .nav-links { display: none; }
+  #mobile-menu-btn { display: flex; }
+  #products { padding: 50px 16px; }
+  #assembly-guide { padding: 50px 16px; }
+  #footer { padding: 40px 16px 190px; }
+  #footer-solar-wrap { height: 190px; }
+  #footer-solar-canvas { height: 190px; }
+  .products-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .deals-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .modal-box { padding: 20px 16px; border-radius: 16px; }
+  #solar-canvas { display: none !important; }
+  #solar-canvas-2d { display: block !important; }
+  .hero-text { padding: 0 20px; }
+  .builder-options { grid-template-columns: 1fr 1fr; }
+  #chatbox { width: calc(100vw - 32px); left: 16px; bottom: 85px; }
+  #floating-builder { left: 16px; padding: 10px 14px; font-size: .78rem; bottom: 90px; }
+  #chatbot-btn { left: 16px; bottom: 28px; }
+  .filter-bar { gap: 6px; justify-content: flex-start; overflow-x: auto; flex-wrap: nowrap; padding-bottom: 4px; }
+  .filter-btn { padding: 6px 12px; font-size: .78rem; white-space: nowrap; flex-shrink: 0; }
+  .card-img-wrap { height: 140px; }
+  .card-body { padding: 12px; }
+  .card-name { font-size: .88rem; }
+  .card-footer { padding: 0 12px 12px; }
+  .add-to-cart-btn { font-size: .75rem; padding: 7px 10px; }
+  #flash-deals { padding: 50px 16px; }
+  .deals-header { flex-direction: column; align-items: flex-start; gap: 12px; }
+  #stats-section { padding: 40px 16px; }
+  .stats-inner { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .stat-card { padding: 20px 14px; }
+  .stat-num { font-size: 2rem; }
+  #reviews-section { padding: 50px 16px; }
+  #newsletter-section { padding: 50px 16px; }
+  .newsletter-form { flex-direction: column; gap: 10px; }
+  .newsletter-input, .newsletter-btn { width: 100%; }
+  #brands-section { padding: 30px 16px 40px; }
+}
+
+@media (max-width: 480px) {
+  .hero-cta { flex-direction: column; align-items: center; }
+  .compare-items { flex-direction: column; }
+  .hero-title { font-size: clamp(1.6rem, 8vw, 2.5rem); }
+  .products-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .deals-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .card-img-wrap { height: 120px; }
+  .card-name { font-size: .82rem; }
+  #theme-toggle { padding: 6px 10px; font-size: .75rem; }
+  .stats-inner { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ============================================
+   انیمیشن‌های ورود کارت
+   ============================================ */
+.product-card {
+  opacity: 0;
+  transform: translateY(40px);
+}
+.product-card.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Easter Egg - حالت هایپر */
+body.hyper-mode #particles-canvas {
+  filter: brightness(2);
+}
+
+/* ============================================
+   بنر اعلان بالا (Announcement Bar)
+   ============================================ */
+#announcement-bar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1100;
+  background: linear-gradient(90deg, var(--accent-purple), var(--accent-cyan), var(--accent-purple));
+  background-size: 200% 100%;
+  animation: gradientFlow 4s linear infinite;
+  padding: 8px 20px;
+  text-align: center;
+  font-size: .82rem;
+  color: white;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+@keyframes gradientFlow {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+#announcement-bar .ann-close {
+  position: absolute;
+  right: 12px;
+  background: none; border: none; color: white;
+  font-size: 1rem; opacity: .7;
+  transition: opacity .2s;
+}
+#announcement-bar .ann-close:hover { opacity: 1; }
+#announcement-bar .ann-ticker {
+  display: flex; gap: 48px;
+  animation: tickerScroll 20s linear infinite;
+  white-space: nowrap;
+}
+@keyframes tickerScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+#main-nav { top: 36px; }
+#main-nav.ann-hidden { top: 0; }
+
+/* ============================================
+   تصویر محصول در کارت
+   ============================================ */
+.card-img-wrap {
+  position: relative;
+  height: 180px;
+  overflow: hidden;
+  background: var(--bg-secondary);
+  display: flex; align-items: center; justify-content: center;
+}
+.card-img-wrap img {
+  position: absolute;
+  inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform .5s ease, opacity .4s;
+  opacity: 0;
+  z-index: 1;
+}
+.card-img-wrap img.loaded {
+  opacity: 1;
+}
+.card-img-wrap:hover img { transform: scale(1.08); }
+.card-img-fallback {
+  position: absolute;
+  inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 3.5rem;
+  background: radial-gradient(circle at 50% 60%, var(--card-glow, rgba(138,43,226,0.2)) 0%, var(--bg-secondary) 70%);
+  z-index: 0;
+  transition: opacity .4s;
+}
+.card-img-wrap.img-ok .card-img-fallback {
+  opacity: 0;
+  pointer-events: none;
+}
+/* badge تخفیف روی تصویر */
+.discount-badge {
+  position: absolute;
+  bottom: 10px; right: 10px;
+  background: #FF3366;
+  color: white;
+  font-size: .7rem;
+  font-weight: 800;
+  padding: 4px 8px;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(255,51,102,0.5);
+  z-index: 2;
+}
+/* قیمت اصلی خط‌خورده */
+.card-price-original {
+  font-size: .78rem;
+  color: var(--text-secondary);
+  text-decoration: line-through;
+  margin-left: 6px;
+}
+
+/* ============================================
+   بخش آفرهای ویژه (Flash Deals)
+   ============================================ */
+#flash-deals {
+  position: relative; z-index: 1;
+  padding: 80px 40px;
+  overflow: hidden;
+}
+.deals-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 40px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.deals-timer {
+  display: flex; align-items: center; gap: 8px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(20px);
+  padding: 10px 20px;
+  border-radius: 20px;
+  font-size: .9rem;
+}
+.timer-block {
+  display: flex; flex-direction: column; align-items: center;
+  min-width: 40px;
+}
+.timer-num {
+  font-size: 1.4rem; font-weight: 900;
+  color: var(--accent-cyan);
+  line-height: 1;
+}
+.timer-label { font-size: .65rem; color: var(--text-secondary); }
+.timer-sep { font-size: 1.2rem; color: var(--accent-purple); margin-bottom: 12px; }
+
+.deals-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+.deal-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  overflow: hidden;
+  transition: transform .4s, box-shadow .4s;
+  position: relative;
+}
+.deal-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 60px rgba(255,51,102,0.2), 0 0 30px rgba(138,43,226,0.15);
+  border-color: rgba(255,51,102,0.3);
+}
+.deal-img {
+  height: 160px;
+  overflow: hidden;
+  background: var(--bg-secondary);
+  position: relative;
+  display: flex; align-items: center; justify-content: center;
+}
+.deal-img img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform .5s;
+  opacity: 0; transition: transform .5s, opacity .3s;
+}
+.deal-img img.loaded { opacity: 1; }
+.deal-img .deal-emoji {
+  position: absolute; font-size: 3.5rem;
+  transition: opacity .3s;
+}
+.deal-img img.loaded ~ .deal-emoji { opacity: 0; }
+.deal-badge {
+  position: absolute; top: 10px; right: 10px;
+  background: linear-gradient(135deg, #FF3366, #FF8800);
+  color: white; font-size: .75rem; font-weight: 800;
+  padding: 5px 10px; border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(255,51,102,0.4);
+  animation: pulseBadge 1.5s ease-in-out infinite;
+}
+@keyframes pulseBadge {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+.deal-body { padding: 16px 20px; }
+.deal-name { font-size: .95rem; font-weight: 700; margin-bottom: 6px; }
+.deal-price-row { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+.deal-new-price { font-size: 1.1rem; font-weight: 900; color: var(--accent-cyan); }
+.deal-old-price { font-size: .82rem; color: var(--text-secondary); text-decoration: line-through; }
+.deal-progress-wrap { margin-bottom: 12px; }
+.deal-progress-label { font-size: .75rem; color: var(--text-secondary); margin-bottom: 4px; }
+.deal-progress-bar {
+  height: 6px; border-radius: 3px;
+  background: var(--glass-border);
+  overflow: hidden;
+}
+.deal-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent-purple), var(--accent-cyan));
+  border-radius: 3px;
+  transition: width 1s ease;
+}
+
+/* ============================================
+   بخش آمار (Stats Section)
+   ============================================ */
+#stats-section {
+  position: relative; z-index: 1;
+  padding: 60px 40px;
+  overflow: hidden;
+}
+.stats-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 24px;
+}
+.stat-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  padding: 32px 24px;
+  text-align: center;
+  transition: transform .3s, box-shadow .3s;
+  position: relative;
+  overflow: hidden;
+}
+.stat-card::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(circle at 50% 0%, var(--stat-glow, rgba(138,43,226,0.15)), transparent 70%);
+}
+.stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 15px 40px rgba(138,43,226,0.15);
+}
+.stat-icon { font-size: 2.5rem; margin-bottom: 12px; }
+.stat-num {
+  font-size: 2.5rem; font-weight: 900;
+  background: linear-gradient(135deg, var(--accent-purple), var(--accent-cyan));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+.stat-label { font-size: .85rem; color: var(--text-secondary); }
+
+/* ============================================
+   بخش برندها (Brands Section)
+   ============================================ */
+#brands-section {
+  position: relative; z-index: 1;
+  padding: 40px 40px 60px;
+  overflow: hidden;
+}
+.brands-track-wrap {
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, black 10%, black 90%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, black 10%, black 90%, transparent);
+}
+.brands-track {
+  display: flex; gap: 40px;
+  animation: brandsScroll 25s linear infinite;
+  width: max-content;
+}
+.brands-track:hover { animation-play-state: paused; }
+@keyframes brandsScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.brand-logo {
+  display: flex; align-items: center; justify-content: center;
+  min-width: 140px; height: 60px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 14px;
+  font-size: 1rem; font-weight: 700;
+  color: var(--text-secondary);
+  padding: 0 20px;
+  transition: all .3s;
+  white-space: nowrap;
+  backdrop-filter: blur(10px);
+}
+.brand-logo:hover {
+  border-color: var(--accent-cyan);
+  color: var(--accent-cyan);
+  box-shadow: var(--shadow-neon-cyan);
+}
+
+/* ============================================
+   بخش نظرات مشتریان (Reviews)
+   ============================================ */
+#reviews-section {
+  position: relative; z-index: 1;
+  padding: 80px 40px;
+  overflow: hidden;
+}
+.reviews-slider {
+  position: relative;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.swiper-reviews {
+  padding-bottom: 50px !important;
+}
+.review-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  padding: 28px;
+  height: auto;
+  transition: box-shadow .3s;
+}
+.review-card:hover {
+  box-shadow: 0 10px 40px rgba(138,43,226,0.15);
+  border-color: rgba(0,255,255,0.2);
+}
+.review-header {
+  display: flex; align-items: center; gap: 14px;
+  margin-bottom: 16px;
+}
+.review-avatar {
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid var(--accent-purple);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.5rem;
+  background: var(--bg-secondary);
+  flex-shrink: 0;
+}
+.review-avatar img {
+  width: 100%; height: 100%; object-fit: cover;
+}
+.review-info { flex: 1; }
+.review-name { font-weight: 700; font-size: .95rem; }
+.review-product { font-size: .78rem; color: var(--accent-cyan); }
+.review-stars { color: #FFD700; font-size: .9rem; margin-top: 2px; }
+.review-text {
+  font-size: .88rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  margin-bottom: 12px;
+}
+.review-date { font-size: .75rem; color: var(--text-secondary); opacity: .6; }
+.verified-badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: .72rem;
+  color: #00FF88;
+  margin-right: 8px;
+}
+/* Swiper Dots override */
+.swiper-pagination-bullet { background: var(--accent-purple) !important; }
+.swiper-pagination-bullet-active { background: var(--accent-cyan) !important; }
+
+/* ============================================
+   بخش خبرنامه (Newsletter)
+   ============================================ */
+#newsletter-section {
+  position: relative; z-index: 1;
+  padding: 60px 40px;
+}
+.newsletter-inner {
+  max-width: 700px;
+  margin: 0 auto;
+  background: var(--glass-bg);
+  backdrop-filter: blur(30px);
+  border: 1px solid var(--glass-border);
+  border-radius: 28px;
+  padding: 48px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.newsletter-inner::before {
+  content: '';
+  position: absolute;
+  top: -50%; left: -50%;
+  width: 200%; height: 200%;
+  background: radial-gradient(circle at center, rgba(138,43,226,0.08), transparent 60%);
+  pointer-events: none;
+}
+.newsletter-title {
+  font-size: 1.8rem; font-weight: 900;
+  background: linear-gradient(135deg, var(--accent-purple), var(--accent-cyan));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 10px;
+}
+.newsletter-sub { color: var(--text-secondary); margin-bottom: 28px; font-size: .95rem; }
+.newsletter-form {
+  display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;
+}
+.newsletter-input {
+  flex: 1; min-width: 220px;
+  background: var(--bg-primary);
+  border: 1px solid var(--glass-border);
+  color: var(--text-primary);
+  padding: 14px 20px;
+  border-radius: 30px;
+  font-family: 'Vazirmatn', sans-serif;
+  font-size: .9rem;
+  outline: none;
+  transition: border-color .3s, box-shadow .3s;
+}
+.newsletter-input:focus {
+  border-color: var(--accent-cyan);
+  box-shadow: var(--shadow-neon-cyan);
+}
+.newsletter-btn {
+  background: linear-gradient(135deg, var(--accent-purple), var(--accent-cyan));
+  color: white; border: none;
+  padding: 14px 28px;
+  border-radius: 30px;
+  font-family: 'Vazirmatn', sans-serif;
+  font-size: .9rem; font-weight: 700;
+  transition: all .3s;
+  white-space: nowrap;
+}
+.newsletter-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px var(--accent-purple-glow);
+}
+
+/* ============================================
+   بهبودهای موبایل اضافی
+   ============================================ */
+@media (max-width: 768px) {
+  #announcement-bar { font-size: .72rem; padding: 6px 40px 6px 12px; }
+  #main-nav { top: 32px; }
+  #flash-deals { padding: 60px 16px; }
+  #stats-section { padding: 40px 16px; }
+  #brands-section { padding: 20px 16px 40px; }
+  #reviews-section { padding: 60px 16px; }
+  #newsletter-section { padding: 40px 16px; }
+  .newsletter-inner { padding: 30px 20px; }
+  .deals-header { flex-direction: column; align-items: flex-start; }
+  .stat-num { font-size: 2rem; }
+}
+@media (max-width: 480px) {
+  .stats-inner { grid-template-columns: repeat(2, 1fr); }
+  .newsletter-form { flex-direction: column; }
+  .newsletter-input { min-width: unset; width: 100%; }
+  .newsletter-btn { width: 100%; }
+}
+
+/* ============================================
+   انیمیشن همراه - ربات گوشه صفحه
+   ============================================ */
+#companion {
+  position: fixed;
+  bottom: 100px; right: 24px;
+  z-index: 300;
+  width: 80px; height: 80px;
+  pointer-events: all;
+  transition: transform 0.1s ease-out;
+  filter: drop-shadow(0 0 12px rgba(0,255,255,0.5));
+}
+#companion:hover { transform: scale(1.15) !important; }
+#companion canvas { display: block; border-radius: 50%; }
+#companion-speech {
+  position: absolute;
+  bottom: 90px; right: 0;
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--accent-cyan);
+  border-radius: 12px 12px 0 12px;
+  padding: 8px 14px;
+  color: var(--text-primary);
+  font-size: .78rem;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity .3s, transform .3s;
+  pointer-events: none;
+  max-width: 200px;
+  white-space: normal;
+  line-height: 1.5;
+  box-shadow: var(--shadow-neon-cyan);
+}
+#companion-speech.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ============================================
+   سبد خرید استایل‌ها
+   ============================================ */
+.cart-item {
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  margin-bottom: 10px;
+  position: relative;
+}
+.cart-item-emoji { font-size: 2rem; width: 48px; text-align: center; flex-shrink: 0; }
+.cart-item-info { flex: 1; }
+.cart-item-name { font-weight: 700; font-size: .9rem; }
+.cart-item-price { color: var(--accent-cyan); font-size: .85rem; margin-top: 4px; }
+.cart-item-qty {
+  display: flex; align-items: center; gap: 8px;
+}
+.cart-qty-btn {
+  width: 28px; height: 28px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  color: var(--text-primary);
+  border-radius: 50%;
+  font-size: 1rem;
+  display: flex; align-items: center; justify-content: center;
+  transition: all .2s;
+}
+.cart-qty-btn:hover { border-color: var(--accent-cyan); color: var(--accent-cyan); }
+.cart-qty-num { min-width: 20px; text-align: center; font-weight: 700; }
+.cart-remove-btn {
+  position: absolute; top: 8px; left: 8px;
+  width: 24px; height: 24px;
+  background: rgba(255,51,102,0.1);
+  border: 1px solid #FF3366;
+  color: #FF3366;
+  border-radius: 50%;
+  font-size: .7rem;
+  display: flex; align-items: center; justify-content: center;
+}
+.cart-empty {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--text-secondary);
+}
+.cart-empty .cart-empty-icon { font-size: 3rem; margin-bottom: 12px; }
+
+/* Back-to-top button */
+#back-to-top {
+  position: fixed;
+  bottom: 30px; right: 24px;
+  z-index: 200;
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  color: var(--accent-cyan);
+  font-size: 1.2rem;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: var(--shadow-neon-cyan);
+  opacity: 0; pointer-events: none;
+  transition: opacity .3s, transform .3s;
+}
+#back-to-top.visible { opacity: 1; pointer-events: all; }
+#back-to-top:hover { transform: translateY(-3px); }
+</style>
+</head>
+<body>
+<!-- Portfolio Banner -->
+<div style="
+position: fixed;
+top: 0;
+left: 0;
+right: 0;
+z-index: 2000;
+background: linear-gradient(90deg,#8A2BE2,#00FFFF);
+color: white;
+text-align: center;
+padding: 10px;
+font-size: 14px;
+font-weight: bold;">
+🚀 این پروژه به عنوان نمونه کار طراحی شده و فروش واقعی ندارد
+</div>
+<!-- بنر اعلان بالا -->
+<div id="announcement-bar">
+  <div class="ann-ticker">
+    <span>🚀 ارسال رایگان برای خریدهای بالای ۵ میلیون تومان</span>
+    <span>⚡ آفر ویژه: RTX 4090 با ۱۵٪ تخفیف تا پایان هفته</span>
+    <span>🔧 گارانتی ۱۸ ماهه روی تمام قطعات</span>
+    <span>📞 پشتیبانی ۲۴ ساعته: ۰۲۱-۱۲۳۴۵۶۷۸</span>
+    <span>🚀 ارسال رایگان برای خریدهای بالای ۵ میلیون تومان</span>
+    <span>⚡ آفر ویژه: RTX 4090 با ۱۵٪ تخفیف تا پایان هفته</span>
+    <span>🔧 گارانتی ۱۸ ماهه روی تمام قطعات</span>
+    <span>📞 پشتیبانی ۲۴ ساعته: ۰۲۱-۱۲۳۴۵۶۷۸</span>
+  </div>
+  <button class="ann-close" onclick="closeAnnBar()">✕</button>
+</div>
+
+<!-- کرسر سفارشی -->
+<div id="custom-cursor"></div>
+<div id="cursor-trail"></div>
+
+<!-- کانواس ذرات پس‌زمینه -->
+<canvas id="particles-canvas"></canvas>
+
+<!-- ============================================
+     هدر ناوبری (شیشه‌ای - بعد از اسکرول)
+     ============================================ -->
+<nav id="main-nav">
+  <div class="nav-logo">
+    <svg class="logo-icon" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="18" cy="18" r="8" fill="url(#lg1)"/>
+      <circle cx="18" cy="18" r="14" stroke="url(#lg2)" stroke-width="1" fill="none" opacity=".5"/>
+      <circle cx="18" cy="4" r="3" fill="#8A2BE2"/>
+      <defs>
+        <linearGradient id="lg1" x1="10" y1="10" x2="26" y2="26">
+          <stop offset="0%" stop-color="#8A2BE2"/>
+          <stop offset="100%" stop-color="#00FFFF"/>
+        </linearGradient>
+        <linearGradient id="lg2" x1="0" y1="0" x2="36" y2="36">
+          <stop offset="0%" stop-color="#8A2BE2"/>
+          <stop offset="100%" stop-color="#00FFFF"/>
+        </linearGradient>
+      </defs>
+    </svg>
+    گلکسی‌تک
+  </div>
+  <ul class="nav-links">
+    <li><a href="#hero">خانه</a></li>
+    <li><a href="#products">محصولات</a></li>
+    <li><a href="#assembly-guide">راهنمای اسمبل</a></li>
+    <li><a href="#footer">درباره ما</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="nav-btn" id="wishlist-btn" title="علاقه‌مندی‌ها">
+      ❤️
+      <span class="nav-badge" id="wishlist-count">0</span>
+    </button>
+    <button class="nav-btn" id="cart-icon" title="سبد خرید">
+      🛒
+      <span class="nav-badge" id="cart-count">0</span>
+    </button>
+    <button id="theme-toggle">🌙 تم روشن</button>
+    <button id="mobile-menu-btn" aria-label="منو">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- منوی موبایل -->
+<div id="mobile-menu">
+  <a href="#hero" onclick="document.getElementById('mobile-menu').classList.remove('open')">🏠 خانه</a>
+  <a href="#products" onclick="document.getElementById('mobile-menu').classList.remove('open')">💻 محصولات</a>
+  <a href="#assembly-guide" onclick="document.getElementById('mobile-menu').classList.remove('open')">🔧 راهنمای اسمبل</a>
+  <a href="#footer" onclick="document.getElementById('mobile-menu').classList.remove('open')">ℹ️ درباره ما</a>
+</div>
+
+<!-- ============================================
+     بخش Hero - منظومه سه‌بعدی
+     ============================================ -->
+<section id="hero">
+  <!-- کانواس Three.js برای دسکتاپ -->
+  <canvas id="solar-canvas"></canvas>
+  <!-- کانواس ۲D برای موبایل -->
+  <canvas id="solar-canvas-2d"></canvas>
+
+  <div class="hero-text">
+    <h1 class="hero-title">کهکشان قطعات<br>کامپیوتر</h1>
+    <p class="hero-sub">جایی که تکنولوژی با زیبایی ملاقات می‌کند</p>
+    <div class="hero-cta">
+      <button class="btn-primary" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">
+        🚀 مشاهده محصولات
+      </button>
+      <button class="btn-outline" onclick="openBuilderModal()">
+        ⚙️ اسمبل کن
+      </button>
+    </div>
+  </div>
+
+  <!-- Tooltip سیاره -->
+  <div id="planet-tooltip"></div>
+</section>
+
+<!-- ============================================
+     سکشن محصولات
+     ============================================ -->
+<section id="products">
+  <h2 class="section-title">محصولات ما</h2>
+  <p class="section-sub">برترین قطعات با بهترین قیمت</p>
+
+  <div class="filter-bar">
+    <button class="filter-btn active" data-filter="all">همه</button>
+    <button class="filter-btn" data-filter="cpu">پردازنده</button>
+    <button class="filter-btn" data-filter="gpu">کارت گرافیک</button>
+    <button class="filter-btn" data-filter="ram">حافظه RAM</button>
+    <button class="filter-btn" data-filter="motherboard">مادربرد</button>
+    <button class="filter-btn" data-filter="ssd">SSD</button>
+    <button class="filter-btn" data-filter="psu">پاور</button>
+    <button class="filter-btn" data-filter="case">کیس</button>
+  </div>
+
+  <div class="search-wrapper">
+    <input type="text" id="search-input" placeholder="جستجوی محصول...">
+    <span class="search-icon">🔍</span>
+  </div>
+
+  <div class="products-grid" id="products-grid">
+    <!-- کارت‌ها توسط JS ساخته می‌شوند -->
+  </div>
+</section>
+
+<!-- ============================================
+     سکشن راهنمای اسمبل - Timeline
+     ============================================ -->
+<section id="assembly-guide">
+  <h2 class="section-title">راهنمای اسمبل</h2>
+  <p class="section-sub">چهار مرحله ساده برای ساخت رایانه رویایی‌ات</p>
+
+  <div class="timeline">
+    <div class="timeline-progress" id="timeline-progress"></div>
+
+    <div class="timeline-item" data-step="1">
+      <div class="timeline-dot">۱</div>
+      <div class="timeline-content">
+        <div class="timeline-step">مرحله اول</div>
+        <h3 class="timeline-title">🛒 انتخاب قطعات</h3>
+        <p class="timeline-desc">با استفاده از ویزارد هوشمند اسمبل، قطعات سازگار با بودجه و نیازهای خود را انتخاب کنید. سیستم به‌طور خودکار ناسازگاری‌ها را شناسایی می‌کند.</p>
+      </div>
+    </div>
+
+    <div class="timeline-item" data-step="2">
+      <div class="timeline-dot">۲</div>
+      <div class="timeline-content">
+        <div class="timeline-step">مرحله دوم</div>
+        <h3 class="timeline-title">⚙️ نصب پردازنده</h3>
+        <p class="timeline-desc">CPU را با دقت در سوکت مادربرد قرار دهید. مطمئن شوید که قفل سوکت بسته شده و خمیر سیلیکون را به‌درستی اعمال کنید.</p>
+      </div>
+    </div>
+
+    <div class="timeline-item" data-step="3">
+      <div class="timeline-dot">۳</div>
+      <div class="timeline-content">
+        <div class="timeline-step">مرحله سوم</div>
+        <h3 class="timeline-title">🎮 نصب کارت گرافیک</h3>
+        <p class="timeline-desc">کارت گرافیک را در اسلات PCIe x16 وارد کنید. کانکتورهای برق PCIe را متصل کنید و با پیچ محکم کنید.</p>
+      </div>
+    </div>
+
+    <div class="timeline-item" data-step="4">
+      <div class="timeline-dot">۴</div>
+      <div class="timeline-content">
+        <div class="timeline-step">مرحله چهارم</div>
+        <h3 class="timeline-title">🚀 راه‌اندازی</h3>
+        <p class="timeline-desc">تمام کابل‌ها را متصل کرده و دستگاه را روشن کنید. BIOS را تنظیم کنید و سیستم‌عامل مورد نظر را نصب کنید.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     فوتر
+     ============================================ -->
+<footer id="footer">
+  <canvas id="stars-canvas"></canvas>
+  <!-- منظومه شمسی فوتر -->
+  <div id="footer-solar-wrap">
+    <canvas id="footer-solar-canvas"></canvas>
+  </div>
+  <div class="footer-content">
+    <div class="footer-brand">
+      <div class="logo-text">🌌 گلکسی‌تک</div>
+      <p>فروشگاه تخصصی قطعات کامپیوتر با بیش از ۱۰ سال تجربه. کیفیت، اصالت، و پشتیبانی واقعی.</p>
+    </div>
+    <div class="footer-links">
+      <h4>دسترسی سریع</h4>
+      <ul>
+        <li><a href="#products">محصولات</a></li>
+        <li><a href="#assembly-guide">راهنمای اسمبل</a></li>
+        <li><a href="#">گارانتی</a></li>
+        <li><a href="#">تماس با ما</a></li>
+      </ul>
+    </div>
+    <div class="footer-links">
+      <h4>دسته‌بندی‌ها</h4>
+      <ul>
+        <li><a href="#">پردازنده CPU</a></li>
+        <li><a href="#">کارت گرافیک GPU</a></li>
+        <li><a href="#">مادربرد</a></li>
+        <li><a href="#">حافظه و SSD</a></li>
+      </ul>
+    </div>
+    <div class="footer-links">
+      <h4>ارتباط با ما</h4>
+      <ul>
+        <li><a href="#">📧 info@galaxytech.ir</a></li>
+        <li><a href="#">📞 ۰۲۱-۱۲۳۴۵۶۷۸</a></li>
+        <li><a href="#">📍 تهران، خیابان ولیعصر</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© ۱۴۰۳ گلکسی‌تک | تمامی حقوق محفوظ است 🌌</p>
+  </div>
+  <section style="padding:80px 20px;text-align:center;">
+  <h2 style="font-size:2rem;margin-bottom:20px;">معرفی پروژه</h2>
+  <p style="max-width:700px;margin:auto;color:#aaa;">
+    این پروژه یک فروشگاه مفهومی قطعات کامپیوتر است که برای نمایش مهارت‌های طراحی رابط کاربری ساخته شده است.
+  </p>
+</section>
+
+<section style="padding:80px 20px;text-align:center;">
+  <h2 style="font-size:2rem;margin-bottom:20px;">درباره من</h2>
+  <p style="max-width:600px;margin:auto;color:#aaa;">
+    من توسعه‌دهنده فرانت‌اند هستم و به طراحی مدرن و تجربه کاربری علاقه دارم.
+  </p>
+</section>
+</footer>
+
+<!-- ============================================
+     بخش آمار
+     ============================================ -->
+<section id="stats-section">
+  <div class="stats-inner">
+    <div class="stat-card" style="--stat-glow:rgba(138,43,226,0.2)">
+      <div class="stat-icon">📦</div>
+      <div class="stat-num" data-target="12500">0</div>
+      <div class="stat-label">محصول ارسال شده</div>
+    </div>
+    <div class="stat-card" style="--stat-glow:rgba(0,255,255,0.15)">
+      <div class="stat-icon">😊</div>
+      <div class="stat-num" data-target="8900">0</div>
+      <div class="stat-label">مشتری راضی</div>
+    </div>
+    <div class="stat-card" style="--stat-glow:rgba(255,215,0,0.15)">
+      <div class="stat-icon">🏆</div>
+      <div class="stat-num" data-target="10">0</div>
+      <div class="stat-label">سال تجربه</div>
+    </div>
+    <div class="stat-card" style="--stat-glow:rgba(0,255,136,0.15)">
+      <div class="stat-icon">⭐</div>
+      <div class="stat-num" data-target="98" data-suffix="٪">0</div>
+      <div class="stat-label">رضایت مشتریان</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     بخش آفرهای ویژه
+     ============================================ -->
+<section id="flash-deals">
+  <div class="deals-header">
+    <div>
+      <h2 class="section-title" style="text-align:right;margin-bottom:4px">🔥 آفرهای ویژه</h2>
+      <p class="section-sub" style="text-align:right;margin-bottom:0">فرصت محدود، تخفیف نامحدود</p>
+    </div>
+    <div class="deals-timer">
+      <span>⏰ پایان آفر:</span>
+      <div class="timer-block"><span class="timer-num" id="t-h">08</span><span class="timer-label">ساعت</span></div>
+      <span class="timer-sep">:</span>
+      <div class="timer-block"><span class="timer-num" id="t-m">34</span><span class="timer-label">دقیقه</span></div>
+      <span class="timer-sep">:</span>
+      <div class="timer-block"><span class="timer-num" id="t-s">22</span><span class="timer-label">ثانیه</span></div>
+    </div>
+  </div>
+  <div class="deals-grid" id="deals-grid">
+    <!-- Deals via JS -->
+  </div>
+</section>
+
+<!-- ============================================
+     بخش برندها
+     ============================================ -->
+<section id="brands-section">
+  <h2 class="section-title" style="margin-bottom:32px">برندهای معتبر</h2>
+  <div class="brands-track-wrap">
+    <div class="brands-track">
+      <div class="brand-logo">🔵 NVIDIA</div>
+      <div class="brand-logo">🔴 AMD</div>
+      <div class="brand-logo">💙 Intel</div>
+      <div class="brand-logo">🟡 ASUS ROG</div>
+      <div class="brand-logo">🔴 MSI</div>
+      <div class="brand-logo">🔵 Samsung</div>
+      <div class="brand-logo">🟢 Corsair</div>
+      <div class="brand-logo">🟡 Seasonic</div>
+      <div class="brand-logo">⚫ WD Black</div>
+      <div class="brand-logo">🔵 Lian Li</div>
+      <div class="brand-logo">🟣 G.Skill</div>
+      <div class="brand-logo">🔵 NVIDIA</div>
+      <div class="brand-logo">🔴 AMD</div>
+      <div class="brand-logo">💙 Intel</div>
+      <div class="brand-logo">🟡 ASUS ROG</div>
+      <div class="brand-logo">🔴 MSI</div>
+      <div class="brand-logo">🔵 Samsung</div>
+      <div class="brand-logo">🟢 Corsair</div>
+      <div class="brand-logo">🟡 Seasonic</div>
+      <div class="brand-logo">⚫ WD Black</div>
+      <div class="brand-logo">🔵 Lian Li</div>
+      <div class="brand-logo">🟣 G.Skill</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     بخش نظرات مشتریان
+     ============================================ -->
+<section id="reviews-section">
+  <h2 class="section-title">نظرات مشتریان</h2>
+  <p class="section-sub">تجربه واقعی خریداران گلکسی‌تک</p>
+  <div class="reviews-slider">
+    <div class="swiper swiper-reviews" id="reviews-swiper">
+      <div class="swiper-wrapper" id="reviews-wrapper">
+        <!-- Reviews via JS -->
+      </div>
+      <div class="swiper-pagination"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     بخش خبرنامه
+     ============================================ -->
+<section id="newsletter-section">
+  <div class="newsletter-inner">
+    <div style="font-size:2.5rem;margin-bottom:12px">📧</div>
+    <h2 class="newsletter-title">عضویت در خبرنامه</h2>
+    <p class="newsletter-sub">اولین نفری باشید که از تخفیف‌ها و محصولات جدید باخبر می‌شود</p>
+    <div class="newsletter-form">
+      <input type="email" class="newsletter-input" id="newsletter-email" placeholder="ایمیل خود را وارد کنید...">
+      <button class="newsletter-btn" onclick="subscribeNewsletter()">عضو شدن 🚀</button>
+    </div>
+  </div>
+</section>
+
+<!-- دکمه بازگشت به بالا -->
+<button id="back-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="برگشت به بالا">↑</button>
+
+<!-- ============================================
+     دکمه‌های شناور
+     ============================================ -->
+<button id="floating-builder" onclick="openBuilderModal()">
+  ⚙️ اسمبل کن
+</button>
+<button id="chatbot-btn" onclick="toggleChatbox()">🤖</button>
+
+<!-- ============================================
+     چت‌بات
+     ============================================ -->
+<div id="chatbox">
+  <div class="chatbox-header">
+    <span>🤖 دستیار گلکسی‌تک</span>
+    <span class="chatbox-status">آنلاین</span>
+    <button id="chatbox-close" onclick="toggleChatbox()">✕</button>
+  </div>
+  <div class="chatbox-msgs" id="chatbox-msgs">
+    <div class="chat-msg bot">سلام! 👋 من دستیار هوشمند گلکسی‌تک هستم. چطور می‌تونم کمکت کنم؟</div>
+  </div>
+  <div class="chatbox-quick">
+    <button class="quick-btn" onclick="sendQuickMsg(this)">سیستم گیمینگ ۵۰ میلیون</button>
+    <button class="quick-btn" onclick="sendQuickMsg(this)">بهترین CPU الان</button>
+    <button class="quick-btn" onclick="sendQuickMsg(this)">مقایسه RTX 4070 vs 4080</button>
+  </div>
+  <div class="chatbox-input">
+    <input type="text" id="chat-input" placeholder="پیام بنویس..." onkeydown="if(event.key==='Enter')sendChatMsg()">
+    <button onclick="sendChatMsg()">ارسال</button>
+  </div>
+</div>
+
+<!-- ============================================
+     مودال PC Builder
+     ============================================ -->
+<div class="modal-overlay" id="builder-modal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeBuilderModal()">✕</button>
+    <div class="modal-title">⚙️ ویزارد اسمبل هوشمند</div>
+    <div class="modal-sub">قطعات سازگار خود را انتخاب کنید</div>
+
+    <div class="builder-steps" id="builder-steps"></div>
+    <div class="compat-indicator" id="compat-indicator"></div>
+    <div class="builder-options" id="builder-options"></div>
+
+    <div class="builder-total">
+      <span class="builder-total-label">قیمت کل:</span>
+      <span class="builder-total-price" id="builder-total">۰ تومان</span>
+    </div>
+    <div style="display:flex;gap:10px">
+      <button class="btn-outline" id="builder-prev" onclick="builderPrev()" style="flex:1;display:none">◄ قبلی</button>
+      <button class="btn-primary" id="builder-next" onclick="builderNext()" style="flex:2">بعدی ►</button>
+    </div>
+    <div id="builder-complete" style="display:none;text-align:center;padding:30px 0">
+      <div style="font-size:4rem;margin-bottom:16px">🚀</div>
+      <div style="font-size:1.3rem;font-weight:900;color:var(--accent-cyan);margin-bottom:8px">سیستم شما آماده شد!</div>
+      <div style="color:var(--text-secondary);font-size:.9rem;margin-bottom:20px">تمام قطعات سازگار هستند و سیستم شما قادر به بوت خواهد بود.</div>
+      <div style="font-size:2rem;font-weight:900;color:var(--accent-cyan)" id="final-price"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================
+     مودال بنچمارک
+     ============================================ -->
+<div class="modal-overlay" id="benchmark-modal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="document.getElementById('benchmark-modal').classList.remove('open')">✕</button>
+    <div class="modal-title">⚡ تست بنچمارک</div>
+    <div class="modal-sub" id="benchmark-product-name">در حال آماده‌سازی...</div>
+    <div id="terminal"></div>
+    <div id="benchmark-score">
+      <div class="score-num" id="score-number">0</div>
+      <div class="score-label">امتیاز بنچمارک</div>
+    </div>
+    <button class="btn-primary" id="start-benchmark" onclick="startBenchmark()" style="width:100%">▶ شروع بنچمارک</button>
+  </div>
+</div>
+
+<!-- ============================================
+     مودال ۳۶۰ درجه
+     ============================================ -->
+<div class="modal-overlay" id="view360-modal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="document.getElementById('view360-modal').classList.remove('open')">✕</button>
+    <div class="modal-title">🔄 نمای ۳۶۰ درجه</div>
+    <div class="modal-sub" id="view360-product-name">درگ کنید تا بچرخد</div>
+    <div id="viewer360">
+      <canvas id="viewer360-canvas"></canvas>
+      <div class="viewer-hint">← درگ کنید →</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================
+     مودال مقایسه
+     ============================================ -->
+<div class="modal-overlay" id="compare-modal">
+  <div class="modal-box" style="max-width:800px">
+    <button class="modal-close" onclick="document.getElementById('compare-modal').classList.remove('open')">✕</button>
+    <div class="modal-title">📊 مقایسه محصولات</div>
+    <div id="compare-table"></div>
+  </div>
+</div>
+
+<!-- ============================================
+     مودال سبد خرید
+     ============================================ -->
+<div class="modal-overlay" id="cart-modal">
+  <div class="modal-box" style="max-width:600px">
+    <button class="modal-close" onclick="document.getElementById('cart-modal').classList.remove('open')">✕</button>
+    <h2 class="modal-title">🛒 سبد خرید</h2>
+    <div id="cart-items-list" style="margin:20px 0;min-height:100px"></div>
+    <div style="border-top:1px solid var(--glass-border);padding-top:16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+      <div>
+        <div style="color:var(--text-secondary);font-size:.85rem">مجموع قابل پرداخت:</div>
+        <div id="cart-total-price" style="font-size:1.4rem;font-weight:900;color:var(--accent-cyan)">۰ تومان</div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button onclick="document.getElementById('cart-modal').classList.remove('open')" style="background:var(--glass-bg);border:1px solid var(--glass-border);color:var(--text-secondary);padding:10px 20px;border-radius:15px;font-family:'Vazirmatn',sans-serif;font-size:.9rem">ادامه خرید</button>
+        <button onclick="goToDigikala()" style="background:linear-gradient(135deg,#e31837,#ff6b35);color:white;border:none;padding:10px 24px;border-radius:15px;font-family:'Vazirmatn',sans-serif;font-size:.9rem;font-weight:700;display:flex;align-items:center;gap:8px">
+          <span style="font-size:1.1rem">🛍️</span> پرداخت از دیجیکالا
+        </button>
+      </div>
+    </div>
+    <p style="text-align:center;color:var(--text-secondary);font-size:.75rem;margin-top:12px">
+      ⚠️ این یک نمایش آزمایشی است. دکمه پرداخت شما را به دیجیکالا هدایت می‌کند.
+    </p>
+  </div>
+</div>
+
+<!-- انیمیشن همراه - ربات گوشه صفحه -->
+<div id="companion" title="دستیار گلکسی‌تک">
+  <canvas id="companion-canvas" width="80" height="80"></canvas>
+  <div id="companion-speech"></div>
+</div>
+
+<!-- نوار مقایسه پایین صفحه -->
+<div id="compare-bar">
+  <div class="compare-items" id="compare-items"></div>
+  <button id="do-compare-btn" onclick="openCompare()">📊 مقایسه</button>
+  <button onclick="clearCompare()" style="background:rgba(255,51,102,0.2);border:1px solid #FF3366;color:#FF3366;padding:10px 16px;border-radius:15px;font-family:'Vazirmatn',sans-serif;font-size:.85rem">❌ پاک کردن</button>
+</div>
+
+<script>
+/* ============================================
+   دیتاست محصولات
+   ============================================ */
+const products = [
+  {
+    id: 1, name: "Intel Core i9-14900K", category: "cpu",
+    emoji: "💎", price: 28500000, priceStr: "۲۸.۵ میلیون",
+    specs: "۲۴ هسته | ۵.۸ گیگاهرتز | سوکت LGA1700",
+    extra: "مصرف: ۲۵۳W | کش: ۳۶MB | TDP: ۱۲۵W",
+    stock: "in-stock", stockLabel: "موجود",
+    socket: "LGA1700", freq: "5.8GHz", cores: 24, tdp: 253,
+    glow: "rgba(255,200,0,0.3)", has360: false, hasBench: true,
+    compatible: ["Z790"],
+    img: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Intel_Core_i9_10900K_CPU_Unboxed.jpg/640px-Intel_Core_i9_10900K_CPU_Unboxed.jpg",
+    discount: null
+  },
+  {
+    id: 2, name: "NVIDIA RTX 4090", category: "gpu",
+    emoji: "🔥", price: 145000000, priceStr: "۱۴۵ میلیون",
+    specs: "۲۴GB GDDR6X | ۱۶۳۸۴ کور CUDA | PCIe 4.0",
+    extra: "مصرف: ۴۵۰W | پورت: HDMI 2.1, DP 1.4",
+    stock: "in-stock", stockLabel: "موجود",
+    socket: "PCIe 4.0", freq: "2.52GHz", cores: 16384, tdp: 450,
+    glow: "rgba(0,255,255,0.3)", has360: true, hasBench: true,
+    compatible: [],
+    img: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Nvidia_RTX_4090_FE_Front_1.jpg/640px-Nvidia_RTX_4090_FE_Front_1.jpg",
+    discount: 15
+  },
+  {
+    id: 3, name: "Samsung DDR5 32GB 6400MHz", category: "ram",
+    emoji: "⚡", price: 8200000, priceStr: "۸.۲ میلیون",
+    specs: "۳۲GB DDR5 | ۶۴۰۰MHz | CL32 | دوکاناله",
+    extra: "XMP 3.0 | RGB | ولتاژ: ۱.۴V",
+    stock: "low-stock", stockLabel: "تنها ۲ عدد",
+    socket: "DDR5", freq: "6400MHz", cores: 0, tdp: 5,
+    glow: "rgba(100,200,255,0.3)", has360: false, hasBench: false,
+    compatible: ["Z790", "X670E"],
+    img: "https://cdn.pixabay.com/photo/2018/01/15/07/51/samsung-3083408_640.jpg",
+    discount: 10
+  },
+  {
+    id: 4, name: "ASUS ROG Z790 Apex", category: "motherboard",
+    emoji: "🎯", price: 35000000, priceStr: "۳۵ میلیون",
+    specs: "سوکت LGA1700 | DDR5 | PCIe 5.0 | ATX",
+    extra: "WiFi 6E | Thunderbolt 4 | USB 3.2 Gen 2x2",
+    stock: "in-stock", stockLabel: "موجود",
+    socket: "LGA1700", freq: "—", cores: 0, tdp: 30,
+    glow: "rgba(138,43,226,0.3)", has360: false, hasBench: false,
+    compatible: ["LGA1700", "DDR5"],
+    img: "https://cdn.pixabay.com/photo/2017/01/19/08/54/motherboard-1990467_640.jpg",
+    discount: null
+  },
+  {
+    id: 5, name: "Samsung 990 Pro 2TB", category: "ssd",
+    emoji: "💽", price: 6800000, priceStr: "۶.۸ میلیون",
+    specs: "۲TB NVMe M.2 | خواندن: ۷۴۵۰MB/s | PCIe 4.0",
+    extra: "نوشتن: ۶۹۰۰MB/s | تضمین: ۵ سال",
+    stock: "in-stock", stockLabel: "موجود",
+    socket: "M.2 NVMe", freq: "7450MB/s", cores: 0, tdp: 8,
+    glow: "rgba(0,255,136,0.3)", has360: false, hasBench: false,
+    compatible: [],
+    img: "https://cdn.pixabay.com/photo/2016/11/29/10/17/ssd-1869198_640.jpg",
+    discount: null
+  },
+  {
+    id: 6, name: "Seasonic Vertex 1000W", category: "psu",
+    emoji: "⚡", price: 9500000, priceStr: "۹.۵ میلیون",
+    specs: "۱۰۰۰W | 80 Plus Titanium | فول مدولار",
+    extra: "ضمانت ۱۲ ساله | فن ۱۳۵mm | PFC فعال",
+    stock: "out-stock", stockLabel: "ناموجود",
+    socket: "ATX 3.0", freq: "—", cores: 0, tdp: 0,
+    glow: "rgba(255,165,0,0.3)", has360: false, hasBench: false,
+    compatible: [],
+    img: "https://cdn.pixabay.com/photo/2020/07/21/19/34/computer-5426565_640.jpg",
+    discount: null
+  },
+  {
+    id: 7, name: "Lian Li O11 Dynamic EVO", category: "case",
+    emoji: "🏠", price: 12000000, priceStr: "۱۲ میلیون",
+    specs: "مید-تاور | شیشه مقاوم | تا ۱۰ فن",
+    extra: "ابعاد: ۴۶۵×۲۸۵×۴۵۹mm | ATX/E-ATX",
+    stock: "in-stock", stockLabel: "موجود",
+    socket: "ATX", freq: "—", cores: 0, tdp: 0,
+    glow: "rgba(255,255,255,0.15)", has360: true, hasBench: false,
+    compatible: [],
+    img: "https://cdn.pixabay.com/photo/2018/08/11/20/03/computer-3599840_640.jpg",
+    discount: 8
+  },
+  {
+    id: 8, name: "AMD Ryzen 9 7950X", category: "cpu",
+    emoji: "🔴", price: 24000000, priceStr: "۲۴ میلیون",
+    specs: "۱۶ هسته | ۵.۷ گیگاهرتز | سوکت AM5",
+    extra: "مصرف: ۱۷۰W | کش: ۸۰MB | TDP: ۱۷۰W",
+    stock: "in-stock", stockLabel: "موجود",
+    socket: "AM5", freq: "5.7GHz", cores: 16, tdp: 170,
+    glow: "rgba(255,50,50,0.3)", has360: false, hasBench: true,
+    compatible: ["X670E"],
+    img: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/AMD_Ryzen_9_7950X_CPU.jpg/640px-AMD_Ryzen_9_7950X_CPU.jpg",
+    discount: null
+  },
+  {
+    id: 9, name: "NVIDIA RTX 4070 Ti Super", category: "gpu",
+    emoji: "💜", price: 68000000, priceStr: "۶۸ میلیون",
+    specs: "۱۶GB GDDR6X | ۸۴۴۸ کور CUDA | PCIe 4.0",
+    extra: "مصرف: ۲۸۵W | DLSS 3.5 | Ray Tracing نسل ۳",
+    stock: "in-stock", stockLabel: "موجود",
+    socket: "PCIe 4.0", freq: "2.61GHz", cores: 8448, tdp: 285,
+    glow: "rgba(138,43,226,0.3)", has360: true, hasBench: true,
+    compatible: [],
+    img: "https://cdn.pixabay.com/photo/2021/09/07/07/11/concept-6603385_640.jpg",
+    discount: 12
+  },
+  {
+    id: 10, name: "Corsair Vengeance DDR5 64GB", category: "ram",
+    emoji: "🌊", price: 15000000, priceStr: "۱۵ میلیون",
+    specs: "۶۴GB DDR5 | ۵۶۰۰MHz | CL36 | RGB Pro",
+    extra: "iCUE Control | ولتاژ: ۱.۲۵V | ضمانت مادام‌العمر",
+    stock: "in-stock", stockLabel: "موجود",
+    socket: "DDR5", freq: "5600MHz", cores: 0, tdp: 6,
+    glow: "rgba(0,200,255,0.3)", has360: false, hasBench: false,
+    compatible: ["Z790", "X670E"],
+    img: "https://cdn.pixabay.com/photo/2020/01/08/12/11/ram-4749481_640.jpg",
+    discount: null
+  },
+  {
+    id: 11, name: "WD Black SN850X 4TB", category: "ssd",
+    emoji: "⚫", price: 18000000, priceStr: "۱۸ میلیون",
+    specs: "۴TB NVMe M.2 | خواندن: ۷۳۰۰MB/s | PCIe 4.0",
+    extra: "نوشتن: ۶۶۰۰MB/s | تضمین: ۵ سال | PS5 Compatible",
+    stock: "low-stock", stockLabel: "تنها ۳ عدد",
+    socket: "M.2 NVMe", freq: "7300MB/s", cores: 0, tdp: 9,
+    glow: "rgba(50,50,255,0.3)", has360: false, hasBench: false,
+    compatible: [],
+    img: "https://cdn.pixabay.com/photo/2016/11/29/10/17/ssd-1869198_640.jpg",
+    discount: 5
+  },
+  {
+    id: 12, name: "MSI MEG X670E ACE", category: "motherboard",
+    emoji: "🟢", price: 42000000, priceStr: "۴۲ میلیون",
+    specs: "سوکت AM5 | DDR5 | PCIe 5.0 x16 | E-ATX",
+    extra: "WiFi 6E | USB 4 | 10Gb LAN | AI OC",
+    stock: "in-stock", stockLabel: "موجود",
+    socket: "AM5", freq: "—", cores: 0, tdp: 35,
+    glow: "rgba(0,255,100,0.3)", has360: false, hasBench: false,
+    compatible: ["AM5", "DDR5"],
+    img: "https://cdn.pixabay.com/photo/2017/01/19/08/54/motherboard-1990467_640.jpg",
+    discount: null
+  },
+  {
+    id: 13, name: "Corsair RM1000e 1000W", category: "psu",
+    emoji: "🌊", price: 7800000, priceStr: "۷.۸ میلیون",
+    specs: "۱۰۰۰W | 80 Plus Gold | نیمه مدولار",
+    extra: "ضمانت ۱۰ ساله | Zero RPM Mode | ATX 3.0",
+    stock: "in-stock", stockLabel: "موجود",
+    socket: "ATX 3.0", freq: "—", cores: 0, tdp: 0,
+    glow: "rgba(0,180,255,0.3)", has360: false, hasBench: false,
+    compatible: [],
+    img: "https://cdn.pixabay.com/photo/2020/07/21/19/34/computer-5426565_640.jpg",
+    discount: null
+  },
+  {
+    id: 14, name: "Fractal Design Torrent", category: "case",
+    emoji: "🌪️", price: 9500000, priceStr: "۹.۵ میلیون",
+    specs: "مید-تاور | ۲ فن ۱۸۰mm | جریان هوای بالا",
+    extra: "ابعاد: ۵۳۰×۲۴۲×۵۰۰mm | ATX | TG Side",
+    stock: "in-stock", stockLabel: "موجود",
+    socket: "ATX", freq: "—", cores: 0, tdp: 0,
+    glow: "rgba(200,200,200,0.2)", has360: true, hasBench: false,
+    compatible: [],
+    img: "https://cdn.pixabay.com/photo/2018/08/11/20/03/computer-3599840_640.jpg",
+    discount: null
+  },
+  {
+    id: 15, name: "Intel Core i7-14700K", category: "cpu",
+    emoji: "💙", price: 18000000, priceStr: "۱۸ میلیون",
+    specs: "۲۰ هسته | ۵.۶ گیگاهرتز | سوکت LGA1700",
+    extra: "مصرف: ۲۵۳W | کش: ۳۳MB | بدون کولر",
+    stock: "in-stock", stockLabel: "موجود",
+    socket: "LGA1700", freq: "5.6GHz", cores: 20, tdp: 253,
+    glow: "rgba(100,150,255,0.3)", has360: false, hasBench: true,
+    compatible: ["Z790"],
+    img: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Intel_Core_i9_10900K_CPU_Unboxed.jpg/640px-Intel_Core_i9_10900K_CPU_Unboxed.jpg",
+    discount: null
+  },
+  {
+    id: 16, name: "AMD RX 7900 XTX", category: "gpu",
+    emoji: "🔴", price: 78000000, priceStr: "۷۸ میلیون",
+    specs: "۲۴GB GDDR6 | ۶۱۴۴ کور | PCIe 4.0",
+    extra: "مصرف: ۳۵۵W | FSR 3 | HDMI 2.1 | DisplayPort 2.1",
+    stock: "low-stock", stockLabel: "تنها ۱ عدد",
+    socket: "PCIe 4.0", freq: "2.5GHz", cores: 6144, tdp: 355,
+    glow: "rgba(255,60,0,0.3)", has360: true, hasBench: true,
+    compatible: [],
+    img: "https://cdn.pixabay.com/photo/2021/09/07/07/11/concept-6603385_640.jpg",
+    discount: 7
+  }
+];
+
+/* ============================================
+   دیتاست PC Builder - سازگاری قطعات
+   ============================================ */
+const builderData = {
+  steps: ["پردازنده", "مادربرد", "رم", "گرافیک", "SSD", "پاور"],
+  options: [
+    [ // CPU
+      { name: "Intel Core i9-14900K", price: 28500000, socket: "LGA1700", ram: "DDR5", emoji: "💎" },
+      { name: "Intel Core i7-14700K", price: 18000000, socket: "LGA1700", ram: "DDR5", emoji: "💙" },
+      { name: "AMD Ryzen 9 7950X",    price: 24000000, socket: "AM5",     ram: "DDR5", emoji: "🔴" },
+      { name: "AMD Ryzen 5 7600X",    price: 9500000,  socket: "AM5",     ram: "DDR5", emoji: "🟠" }
+    ],
+    [ // مادربرد
+      { name: "ASUS ROG Z790 Apex",    price: 35000000, socket: "LGA1700", ram: "DDR5", emoji: "🎯" },
+      { name: "MSI MAG B760M Mortar",  price: 8500000,  socket: "LGA1700", ram: "DDR5", emoji: "🔵" },
+      { name: "ASUS ROG X670E Extreme",price: 42000000, socket: "AM5",     ram: "DDR5", emoji: "🟣" },
+      { name: "MSI X670E Tomahawk",    price: 18000000, socket: "AM5",     ram: "DDR5", emoji: "🟢" }
+    ],
+    [ // رم
+      { name: "Samsung DDR5 32GB 6400MHz", price: 8200000,  ram: "DDR5", emoji: "⚡" },
+      { name: "Corsair Vengeance DDR5 64GB", price: 15000000, ram: "DDR5", emoji: "🌊" },
+      { name: "G.Skill Trident Z5 32GB",    price: 9800000,  ram: "DDR5", emoji: "🔥" }
+    ],
+    [ // GPU
+      { name: "NVIDIA RTX 4090",      price: 145000000, emoji: "🚀" },
+      { name: "NVIDIA RTX 4080 Super",price: 89000000,  emoji: "⭐" },
+      { name: "NVIDIA RTX 4070 Ti",   price: 52000000,  emoji: "💜" },
+      { name: "AMD RX 7900 XTX",      price: 78000000,  emoji: "🔴" }
+    ],
+    [ // SSD
+      { name: "Samsung 990 Pro 2TB",   price: 6800000,  emoji: "💽" },
+      { name: "WD Black SN850X 1TB",   price: 4200000,  emoji: "⚫" },
+      { name: "Seagate FireCuda 530 4TB",price: 12000000,emoji: "🔵" }
+    ],
+    [ // PSU
+      { name: "Seasonic Vertex 1000W", price: 9500000,  watt: 1000, emoji: "⚡" },
+      { name: "Corsair RM1000e",       price: 7800000,  watt: 1000, emoji: "🌊" },
+      { name: "be quiet! Dark Power 13 850W", price: 8200000, watt: 850, emoji: "🔲" }
+    ]
+  ]
+};
+
+/* ============================================
+   وضعیت اپلیکیشن
+   ============================================ */
+let appState = {
+  theme: 'dark',
+  wishlist: JSON.parse(localStorage.getItem('galaxytech_wishlist') || '[]'),
+  cart: [],
+  compareList: [],
+  builderStep: 0,
+  builderSelections: {},
+  hyperMode: false,
+  audioCtx: null,
+  filterActive: 'all',
+  focusedCard: null
+};
+
+/* ============================================
+   کرسر سفارشی
+   ============================================ */
+const cursor = document.getElementById('custom-cursor');
+const trail = document.getElementById('cursor-trail');
+let trailX = 0, trailY = 0;
+
+document.addEventListener('mousemove', e => {
+  cursor.style.left = e.clientX + 'px';
+  cursor.style.top = e.clientY + 'px';
+});
+
+// انیمیشن تاخیر برای trail
+function animateTrail() {
+  trailX += (parseFloat(cursor.style.left || 0) - trailX) * 0.15;
+  trailY += (parseFloat(cursor.style.top || 0) - trailY) * 0.15;
+  trail.style.left = trailX + 'px';
+  trail.style.top = trailY + 'px';
+  requestAnimationFrame(animateTrail);
+}
+animateTrail();
+
+/* ============================================
+   ذرات تعاملی پس‌زمینه
+   ============================================ */
+const pCanvas = document.getElementById('particles-canvas');
+const pCtx = pCanvas.getContext('2d');
+let particles = [];
+let mouseX = 0, mouseY = 0;
+let particleColor = { r: 138, g: 43, b: 226 };
+let targetColor = { r: 138, g: 43, b: 226 };
+
+function resizeParticles() {
+  pCanvas.width = window.innerWidth;
+  pCanvas.height = window.innerHeight;
+}
+resizeParticles();
+window.addEventListener('resize', resizeParticles);
+
+document.addEventListener('mousemove', e => {
+  mouseX = e.clientX;
+  mouseY = e.clientY;
+});
+
+// ساخت ذرات
+for (let i = 0; i < 80; i++) {
+  particles.push({
+    x: Math.random() * window.innerWidth,
+    y: Math.random() * window.innerHeight,
+    vx: (Math.random() - .5) * .5,
+    vy: (Math.random() - .5) * .5,
+    r: Math.random() * 2 + 1,
+    alpha: Math.random() * .5 + .1
+  });
+}
+
+function animateParticles() {
+  pCtx.clearRect(0, 0, pCanvas.width, pCanvas.height);
+
+  // تغییر تدریجی رنگ
+  particleColor.r += (targetColor.r - particleColor.r) * 0.01;
+  particleColor.g += (targetColor.g - particleColor.g) * 0.01;
+  particleColor.b += (targetColor.b - particleColor.b) * 0.01;
+  const c = `${Math.round(particleColor.r)},${Math.round(particleColor.g)},${Math.round(particleColor.b)}`;
+
+  particles.forEach(p => {
+    // برهم‌کنش با موس
+    const dx = mouseX - p.x, dy = mouseY - p.y;
+    const dist = Math.sqrt(dx*dx + dy*dy);
+    if (dist < 120) {
+      p.vx -= dx / dist * 0.3;
+      p.vy -= dy / dist * 0.3;
+    }
+
+    p.x += p.vx;
+    p.y += p.vy;
+    p.vx *= 0.99;
+    p.vy *= 0.99;
+
+    // برگشت به داخل صفحه
+    if (p.x < 0) p.x = pCanvas.width;
+    if (p.x > pCanvas.width) p.x = 0;
+    if (p.y < 0) p.y = pCanvas.height;
+    if (p.y > pCanvas.height) p.y = 0;
+
+    // رسم نقطه
+    pCtx.beginPath();
+    pCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    pCtx.fillStyle = `rgba(${c},${p.alpha})`;
+    pCtx.fill();
+  });
+
+  // اتصال ذرات نزدیک
+  for (let i = 0; i < particles.length; i++) {
+    for (let j = i+1; j < particles.length; j++) {
+      const dx = particles[i].x - particles[j].x;
+      const dy = particles[i].y - particles[j].y;
+      const d = Math.sqrt(dx*dx + dy*dy);
+      if (d < 100) {
+        pCtx.beginPath();
+        pCtx.moveTo(particles[i].x, particles[i].y);
+        pCtx.lineTo(particles[j].x, particles[j].y);
+        pCtx.strokeStyle = `rgba(${c},${0.15 * (1 - d/100)})`;
+        pCtx.lineWidth = 0.5;
+        pCtx.stroke();
+      }
+    }
+  }
+
+  requestAnimationFrame(animateParticles);
+}
+animateParticles();
+
+// تغییر رنگ ذرات بر اساس اسکرول
+window.addEventListener('scroll', () => {
+  const scrollFrac = window.scrollY / (document.body.scrollHeight - window.innerHeight);
+  if (scrollFrac < 0.4) {
+    targetColor = { r: 138, g: 43, b: 226 }; // بنفش
+  } else {
+    targetColor = { r: 0, g: 200, b: 200 }; // فیروزه‌ای
+  }
+});
+
+/* ============================================
+   Three.js - منظومه سه‌بعدی (دسکتاپ)
+   ============================================ */
+let scene, camera, renderer, solarSystem;
+let planets = [], planetRings = [], sun, raycaster, mouse3d;
+let hoveredPlanet = null;
+let isHyperSolar = false;
+let solarMouseX = 0, solarMouseY = 0;
+
+const planetData = [
+  { name: "CPU", color: 0xFFAA00, emissive: 0xFF6600, size: 0.6, orbit: 3.5, speed: 0.008, category: "cpu" },
+  { name: "GPU", color: 0x00AAFF, emissive: 0x0066FF, size: 0.8, orbit: 5.0, speed: 0.006, category: "gpu" },
+  { name: "RAM", color: 0x00FFCC, emissive: 0x00CCAA, size: 0.45, orbit: 6.5, speed: 0.012, category: "ram" },
+  { name: "مادربرد", color: 0xAA00FF, emissive: 0x7700CC, size: 0.55, orbit: 8.0, speed: 0.005, category: "motherboard" },
+  { name: "SSD", color: 0x00FF88, emissive: 0x00CC66, size: 0.4, orbit: 9.5, speed: 0.009, category: "ssd" },
+  { name: "پاور", color: 0xFF3366, emissive: 0xCC1144, size: 0.5, orbit: 11.0, speed: 0.004, category: "psu" }
+];
+
+function initThreeJS() {
+  const canvas = document.getElementById('solar-canvas');
+  const hero = document.getElementById('hero');
+
+  scene = new THREE.Scene();
+  camera = new THREE.PerspectiveCamera(60, hero.offsetWidth / hero.offsetHeight, 0.1, 1000);
+  camera.position.set(0, 8, 18);
+  camera.lookAt(0, 0, 0);
+
+  renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  renderer.setSize(hero.offsetWidth, hero.offsetHeight);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+  // نور محیطی
+  const ambientLight = new THREE.AmbientLight(0x111122, 0.5);
+  scene.add(ambientLight);
+
+  // نور خورشید
+  const sunLight = new THREE.PointLight(0xFFFFCC, 3, 50);
+  sunLight.position.set(0, 0, 0);
+  scene.add(sunLight);
+
+  // خورشید
+  const sunGeo = new THREE.SphereGeometry(1.5, 32, 32);
+  const sunMat = new THREE.MeshStandardMaterial({
+    color: 0xFFBB00,
+    emissive: 0xFF8800,
+    emissiveIntensity: 1.5,
+    roughness: 0.3
+  });
+  sun = new THREE.Mesh(sunGeo, sunMat);
+  scene.add(sun);
+
+  // هاله دور خورشید
+  const glowGeo = new THREE.SphereGeometry(2.2, 32, 32);
+  const glowMat = new THREE.MeshBasicMaterial({
+    color: 0xFF8800,
+    transparent: true, opacity: 0.12,
+    side: THREE.BackSide
+  });
+  scene.add(new THREE.Mesh(glowGeo, glowMat));
+
+  // ستاره‌های پس‌زمینه
+  const starGeo = new THREE.BufferGeometry();
+  const starVerts = [];
+  for (let i = 0; i < 2000; i++) {
+    starVerts.push(
+      (Math.random() - .5) * 400,
+      (Math.random() - .5) * 400,
+      (Math.random() - .5) * 400
+    );
+  }
+  starGeo.setAttribute('position', new THREE.Float32BufferAttribute(starVerts, 3));
+  const starMat = new THREE.PointsMaterial({ color: 0xFFFFFF, size: 0.15, transparent: true, opacity: 0.8 });
+  scene.add(new THREE.Points(starGeo, starMat));
+
+  // مدارها و سیاره‌ها
+  planetData.forEach((pd, i) => {
+    // خط مدار
+    const orbitGeo = new THREE.RingGeometry(pd.orbit - 0.02, pd.orbit + 0.02, 64);
+    const orbitMat = new THREE.MeshBasicMaterial({
+      color: 0x333366,
+      side: THREE.DoubleSide,
+      transparent: true, opacity: 0.3
+    });
+    scene.add(new THREE.Mesh(orbitGeo, orbitMat));
+
+    // سیاره
+    const pGeo = new THREE.SphereGeometry(pd.size, 24, 24);
+    const pMat = new THREE.MeshStandardMaterial({
+      color: pd.color,
+      emissive: pd.emissive,
+      emissiveIntensity: 0.4,
+      roughness: 0.4,
+      metalness: 0.3
+    });
+    const planet = new THREE.Mesh(pGeo, pMat);
+    planet.userData = { ...pd, angle: Math.random() * Math.PI * 2, baseSpeed: pd.speed };
+
+    // حلقه نورانی (مخفی)
+    const ringGeo = new THREE.RingGeometry(pd.size * 1.5, pd.size * 1.8, 32);
+    const ringMat = new THREE.MeshBasicMaterial({
+      color: pd.color,
+      side: THREE.DoubleSide,
+      transparent: true, opacity: 0
+    });
+    const ring = new THREE.Mesh(ringGeo, ringMat);
+    ring.rotation.x = Math.PI / 2;
+    planet.add(ring);
+    planetRings.push(ring);
+
+    scene.add(planet);
+    planets.push(planet);
+  });
+
+  // raycaster برای hover
+  raycaster = new THREE.Raycaster();
+  mouse3d = new THREE.Vector2();
+
+  canvas.addEventListener('mousemove', onSolarMouseMove);
+  canvas.addEventListener('click', onSolarClick);
+  canvas.addEventListener('dblclick', onSunDblClick);
+
+  window.addEventListener('resize', () => {
+    camera.aspect = hero.offsetWidth / hero.offsetHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(hero.offsetWidth, hero.offsetHeight);
+  });
+
+  animateSolar();
+}
+
+let solarParallaxX = 0, solarParallaxY = 0;
+let solarScrollBoost = 0, solarLastSY = window.scrollY;
+window.addEventListener('scroll', () => {
+  const d = Math.abs(window.scrollY - solarLastSY);
+  solarScrollBoost = Math.min(solarScrollBoost + d * 0.04, 3);
+  solarLastSY = window.scrollY;
+});
+function decayScrollBoost() {
+  solarScrollBoost *= 0.94;
+  requestAnimationFrame(decayScrollBoost);
+}
+decayScrollBoost();
+
+function onSolarMouseMove(e) {
+  const rect = e.target.getBoundingClientRect();
+  solarMouseX = (e.clientX - rect.left) / rect.width * 2 - 1;
+  solarMouseY = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+
+  // پارالاکس
+  solarParallaxX = solarMouseX * 2;
+  solarParallaxY = solarMouseY * 2;
+
+  // hover سیاره
+  mouse3d.x = solarMouseX;
+  mouse3d.y = solarMouseY;
+  raycaster.setFromCamera(mouse3d, camera);
+  const hits = raycaster.intersectObjects(planets);
+
+  const tooltip = document.getElementById('planet-tooltip');
+  if (hits.length > 0) {
+    const hit = hits[0].object;
+    if (hoveredPlanet !== hit) {
+      hoveredPlanet = hit;
+    }
+    hit.material.emissiveIntensity = 1.2;
+    planetRings[planets.indexOf(hit)].material.opacity = 0.6;
+    tooltip.textContent = hit.userData.name;
+    tooltip.style.left = (e.clientX) + 'px';
+    tooltip.style.top = (e.clientY) + 'px';
+    tooltip.classList.add('visible');
+    document.body.style.cursor = 'pointer';
+  } else {
+    if (hoveredPlanet) {
+      hoveredPlanet.material.emissiveIntensity = 0.4;
+      planetRings[planets.indexOf(hoveredPlanet)].material.opacity = 0;
+      hoveredPlanet = null;
+    }
+    tooltip.classList.remove('visible');
+    document.body.style.cursor = 'none';
+  }
+}
+
+function onSolarClick(e) {
+  if (hoveredPlanet) {
+    const cat = hoveredPlanet.userData.category;
+    // فیلتر کردن و اسکرول
+    setFilter(cat);
+    document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
+  }
+}
+
+// دابل کلیک روی خورشید - Easter Egg
+function onSunDblClick(e) {
+  mouse3d.x = solarMouseX;
+  mouse3d.y = solarMouseY;
+  raycaster.setFromCamera(mouse3d, camera);
+  const hits = raycaster.intersectObject(sun);
+
+  if (hits.length > 0 || Math.abs(solarMouseX) < 0.1 && Math.abs(solarMouseY) < 0.1) {
+    toggleHyperMode();
+  }
+}
+
+function toggleHyperMode() {
+  appState.hyperMode = !appState.hyperMode;
+  isHyperSolar = appState.hyperMode;
+
+  if (appState.hyperMode) {
+    document.body.classList.add('hyper-mode');
+    targetColor = { r: 255, g: 255, b: 255 };
+    playHyperSound();
+    showNotification("🚀 حالت فوق‌شتاب فعال شد! 🎵");
+  } else {
+    document.body.classList.remove('hyper-mode');
+    targetColor = { r: 138, g: 43, b: 226 };
+    stopHyperSound();
+    showNotification("نرمال شد");
+  }
+}
+
+let hyperOscillator = null;
+function playHyperSound() {
+  try {
+    appState.audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = appState.audioCtx.createOscillator();
+    const gain = appState.audioCtx.createGain();
+    const filter = appState.audioCtx.createBiquadFilter();
+
+    osc.type = 'sawtooth';
+    osc.frequency.setValueAtTime(60, appState.audioCtx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(120, appState.audioCtx.currentTime + 2);
+    filter.type = 'lowpass';
+    filter.frequency.value = 800;
+    gain.gain.value = 0.1;
+
+    osc.connect(filter);
+    filter.connect(gain);
+    gain.connect(appState.audioCtx.destination);
+    osc.start();
+    hyperOscillator = osc;
+  } catch(e) {}
+}
+function stopHyperSound() {
+  if (hyperOscillator) { try { hyperOscillator.stop(); } catch(e) {} hyperOscillator = null; }
+  if (appState.audioCtx) { try { appState.audioCtx.close(); } catch(e) {} appState.audioCtx = null; }
+}
+
+function animateSolar() {
+  requestAnimationFrame(animateSolar);
+
+  const speedMult = isHyperSolar ? 5 : 1;
+  const t = Date.now() * 0.001;
+
+  // چرخش خورشید
+  sun.rotation.y += 0.005 * speedMult;
+
+  // چرخش پارالاکس
+  const targetRX = solarParallaxY * 0.08;
+  const targetRY = solarParallaxX * 0.08;
+  scene.rotation.x += (targetRX - scene.rotation.x) * 0.05;
+  scene.rotation.y += (targetRY - scene.rotation.y) * 0.05;
+
+  // تغییر زوم با موس
+  const targetZ = 18 - solarMouseY * 2;
+  camera.position.z += (targetZ - camera.position.z) * 0.03;
+
+  // حرکت سیاره‌ها
+  planets.forEach(p => {
+    const speed = isHyperSolar ? p.userData.baseSpeed * 5 :
+      (hoveredPlanet === p ? p.userData.baseSpeed * 2 : p.userData.baseSpeed * (1 + Math.min(solarScrollBoost || 0, 3)));
+    p.userData.angle += speed;
+    p.position.x = Math.cos(p.userData.angle) * p.userData.orbit;
+    p.position.z = Math.sin(p.userData.angle) * p.userData.orbit;
+    p.rotation.y += 0.02;
+  });
+
+  renderer.render(scene, camera);
+}
+
+/* ============================================
+   کانواس ۲D منظومه برای موبایل
+   ============================================ */
+function init2DSolar() {
+  const canvas = document.getElementById('solar-canvas-2d');
+  const ctx = canvas.getContext('2d');
+  const hero = document.getElementById('hero');
+
+  canvas.width = hero.offsetWidth;
+  canvas.height = hero.offsetHeight;
+
+  const cx = canvas.width / 2;
+  const cy = canvas.height / 2;
+  const scale = Math.min(canvas.width, canvas.height) / 400;
+
+  const angles = planetData.map(() => Math.random() * Math.PI * 2);
+  let tappedPlanet = null;
+  let scrollBoost2D = 0;
+  let lastSY2D = window.scrollY;
+  window.addEventListener('scroll', () => {
+    const d = Math.abs(window.scrollY - lastSY2D);
+    scrollBoost2D = Math.min(scrollBoost2D + d * 0.05, 4);
+    lastSY2D = window.scrollY;
+  });
+
+  function draw2D() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    // خورشید
+    const sunGrad = ctx.createRadialGradient(cx, cy, 0, cx, cy, 40 * scale);
+    sunGrad.addColorStop(0, '#FFD700');
+    sunGrad.addColorStop(0.5, '#FF8800');
+    sunGrad.addColorStop(1, 'transparent');
+    ctx.beginPath();
+    ctx.arc(cx, cy, 40 * scale, 0, Math.PI * 2);
+    ctx.fillStyle = sunGrad;
+    ctx.fill();
+
+    // هاله
+    ctx.beginPath();
+    ctx.arc(cx, cy, 55 * scale, 0, Math.PI * 2);
+    ctx.strokeStyle = 'rgba(255,136,0,0.2)';
+    ctx.lineWidth = 10 * scale;
+    ctx.stroke();
+
+    planetData.forEach((pd, i) => {
+      const orbit = pd.orbit * 12 * scale;
+
+      // مدار
+      ctx.beginPath();
+      ctx.arc(cx, cy, orbit, 0, Math.PI * 2);
+      ctx.strokeStyle = 'rgba(100,100,180,0.25)';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      // موقعیت
+      scrollBoost2D *= 0.94;
+      angles[i] += pd.speed * (isHyperSolar ? 5 : 1 + scrollBoost2D);
+      const px = cx + Math.cos(angles[i]) * orbit;
+      const py = cy + Math.sin(angles[i]) * orbit;
+      const r = pd.size * 12 * scale;
+
+      // سیاره
+      const grad = ctx.createRadialGradient(px, py, 0, px, py, r);
+      grad.addColorStop(0, '#' + pd.color.toString(16).padStart(6, '0'));
+      grad.addColorStop(1, 'rgba(0,0,0,0)');
+
+      ctx.beginPath();
+      ctx.arc(px, py, r, 0, Math.PI * 2);
+      ctx.fillStyle = grad;
+      ctx.fill();
+
+      if (tappedPlanet === i) {
+        ctx.beginPath();
+        ctx.arc(px, py, r * 1.8, 0, Math.PI * 2);
+        ctx.strokeStyle = '#' + pd.color.toString(16).padStart(6, '0');
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        // برچسب
+        ctx.fillStyle = 'rgba(255,255,255,0.9)';
+        ctx.font = `${14 * scale}px Vazirmatn`;
+        ctx.textAlign = 'center';
+        ctx.fillText(pd.name, px, py - r - 8);
+      }
+    });
+
+    requestAnimationFrame(draw2D);
+  }
+  draw2D();
+
+  // لمس
+  canvas.addEventListener('touchstart', e => {
+    const touch = e.touches[0];
+    const rect = canvas.getBoundingClientRect();
+    const tx = touch.clientX - rect.left;
+    const ty = touch.clientY - rect.top;
+
+    planetData.forEach((pd, i) => {
+      const orbit = pd.orbit * 12 * scale;
+      const px = cx + Math.cos(angles[i]) * orbit;
+      const py = cy + Math.sin(angles[i]) * orbit;
+      const r = pd.size * 12 * scale;
+      const d = Math.sqrt((tx - px) ** 2 + (ty - py) ** 2);
+
+      if (d < r * 2.5) {
+        tappedPlanet = i;
+        setTimeout(() => {
+          setFilter(pd.category);
+          document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
+          tappedPlanet = null;
+        }, 600);
+      }
+    });
+  });
+}
+
+/* ============================================
+   ساخت کارت‌های محصول
+   ============================================ */
+function buildProductCards() {
+  const grid = document.getElementById('products-grid');
+  grid.innerHTML = '';
+
+  const filter = appState.filterActive;
+  const search = document.getElementById('search-input').value.toLowerCase();
+
+  products.forEach((p, i) => {
+    if (filter !== 'all' && p.category !== filter) return;
+    if (search && !p.name.toLowerCase().includes(search) && !p.specs.includes(search)) return;
+
+    const isLiked = appState.wishlist.includes(p.id);
+    const isComparing = appState.compareList.includes(p.id);
+
+    const card = document.createElement('div');
+    card.className = 'product-card';
+    card.dataset.id = p.id;
+    card.style.setProperty('--card-glow', p.glow);
+    card.style.transitionDelay = (i * 0.08) + 's';
+
+    card.innerHTML = `
+      <div class="card-img-wrap" id="img-wrap-${p.id}">
+        <div class="card-img-fallback">${p.emoji}</div>
+        <img src="${p.img}" alt="${p.name}" loading="lazy"
+          onload="this.classList.add('loaded');this.closest('.card-img-wrap').classList.add('img-ok')"
+          onerror="this.remove()">
+        <div class="stock-indicator ${p.stock}" title="${p.stockLabel}" style="position:absolute;top:12px;right:12px"></div>
+        <div class="card-actions">
+          <button class="card-action-btn ${isLiked ? 'liked' : ''}" data-id="${p.id}" onclick="toggleWishlist(${p.id}, this)" title="علاقه‌مندی">❤</button>
+          <button class="card-action-btn ${isComparing ? 'compare-active' : ''}" data-id="${p.id}" onclick="toggleCompare(${p.id}, this)" title="مقایسه">⚖</button>
+        </div>
+        ${p.discount ? `<div class="discount-badge">%${p.discount} تخفیف</div>` : ''}
+        <div style="position:absolute;bottom:0;left:0;right:0;height:60px;background:linear-gradient(to top,var(--bg-secondary),transparent);pointer-events:none"></div>
+      </div>
+      <div class="card-body">
+        <div class="card-category">${getCatLabel(p.category)}</div>
+        <div class="card-name">${p.name}</div>
+        <div class="card-specs">${p.specs}</div>
+        <div class="card-extra">${p.extra}</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px">
+          ${p.hasBench ? `<button class="benchmark-btn" onclick="openBenchmark(${p.id})">⚡ بنچمارک</button>` : ''}
+          ${p.has360 ? `<button class="view360-btn" onclick="open360(${p.id})">🔄 نمای ۳۶۰°</button>` : ''}
+        </div>
+      </div>
+      <div class="card-footer">
+        <div class="card-price">
+          ${p.discount ? `<span class="card-price-original">${p.priceStr}</span>` : ''}
+          <span style="color:var(--accent-cyan)">${p.discount ? formatDiscountPrice(p.price, p.discount) : p.priceStr}</span>
+          <span>تومان</span>
+        </div>
+        <button class="add-to-cart-btn" data-id="${p.id}" onclick="addToCart(${p.id}, this)">🛒 افزودن</button>
+      </div>
+    `;
+
+    // حالت فوکوس با نگه‌داشتن موس
+    let focusTimer;
+    card.addEventListener('mouseenter', () => {
+      focusTimer = setTimeout(() => {
+        document.querySelectorAll('.product-card.focused').forEach(c => c.classList.remove('focused'));
+        card.classList.add('focused');
+        document.body.classList.add('has-focus');
+        appState.focusedCard = p.id;
+      }, 1000);
+    });
+    card.addEventListener('mouseleave', () => {
+      clearTimeout(focusTimer);
+      card.classList.remove('focused');
+      document.body.classList.remove('has-focus');
+    });
+
+    grid.appendChild(card);
+  });
+
+  // انیمیشن ورود با IntersectionObserver
+  setTimeout(() => {
+    const cards = grid.querySelectorAll('.product-card');
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.transition = `opacity .5s ease ${entry.target.style.transitionDelay}, transform .5s ease ${entry.target.style.transitionDelay}, box-shadow .4s`;
+          entry.target.classList.add('in-view');
+        }
+      });
+    }, { threshold: 0.1 });
+    cards.forEach(c => obs.observe(c));
+  }, 100);
+}
+
+function getCatLabel(cat) {
+  const labels = { cpu: 'پردازنده', gpu: 'کارت گرافیک', ram: 'حافظه RAM', motherboard: 'مادربرد', ssd: 'حافظه SSD', psu: 'منبع تغذیه', case: 'کیس' };
+  return labels[cat] || cat;
+}
+
+/* ============================================
+   فیلتر و جستجو
+   ============================================ */
+function setFilter(cat) {
+  appState.filterActive = cat;
+  document.querySelectorAll('.filter-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.filter === cat);
+  });
+  buildProductCards();
+}
+
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => setFilter(btn.dataset.filter));
+});
+
+document.getElementById('search-input').addEventListener('input', () => {
+  buildProductCards();
+});
+
+/* ============================================
+   علاقه‌مندی‌ها با LocalStorage
+   ============================================ */
+function toggleWishlist(id, btn) {
+  const idx = appState.wishlist.indexOf(id);
+  if (idx === -1) {
+    appState.wishlist.push(id);
+    btn.classList.add('liked');
+    // قلب شناور
+    const rect = btn.getBoundingClientRect();
+    const heart = document.createElement('div');
+    heart.className = 'floating-heart';
+    heart.style.left = rect.left + 'px';
+    heart.style.top = rect.top + 'px';
+    heart.textContent = '❤️';
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 900);
+    showNotification("❤️ به علاقه‌مندی‌ها اضافه شد");
+  } else {
+    appState.wishlist.splice(idx, 1);
+    btn.classList.remove('liked');
+  }
+  localStorage.setItem('galaxytech_wishlist', JSON.stringify(appState.wishlist));
+  document.getElementById('wishlist-count').textContent = appState.wishlist.length;
+}
+
+// بارگذاری اولیه
+document.getElementById('wishlist-count').textContent = appState.wishlist.length;
+
+/* ============================================
+   سبد خرید - انیمیشن پارابولیک
+   ============================================ */
+function addToCart(id, btn) {
+  const product = products.find(p => p.id === id);
+  if (!product) return;
+  if (product.stock === 'out-stock') { showNotification("⚠️ این محصول موجود نیست"); return; }
+
+  const existing = appState.cart.find(i => i.id === id);
+  if (existing) existing.qty++;
+  else appState.cart.push({ id, qty: 1 });
+  updateCartBadge();
+
+  // انیمیشن پرواز به سبد
+  const cartIcon = document.getElementById('cart-icon');
+  const btnRect = btn.getBoundingClientRect();
+  const cartRect = cartIcon.getBoundingClientRect();
+
+  const flyEl = document.createElement('div');
+  flyEl.className = 'cart-fly';
+  flyEl.textContent = product.emoji;
+  flyEl.style.left = btnRect.left + btnRect.width/2 + 'px';
+  flyEl.style.top = btnRect.top + btnRect.height/2 + 'px';
+  document.body.appendChild(flyEl);
+
+  // انیمیشن پارابولیک با keyframes
+  const dx = cartRect.left - btnRect.left;
+  const dy = cartRect.top - btnRect.top;
+  const duration = 700;
+  let start = null;
+
+  function fly(ts) {
+    if (!start) start = ts;
+    const p = Math.min((ts - start) / duration, 1);
+    const eased = p;
+    const x = btnRect.left + dx * eased;
+    const y = btnRect.top + dy * eased - Math.sin(p * Math.PI) * 100;
+    const scale = 1 - p * 0.7;
+    flyEl.style.left = x + 'px';
+    flyEl.style.top = y + 'px';
+    flyEl.style.transform = `scale(${scale})`;
+    flyEl.style.opacity = 1 - p * 0.5;
+    if (p < 1) requestAnimationFrame(fly);
+    else {
+      flyEl.remove();
+      // لرزش آیکون سبد
+      cartIcon.style.animation = 'none';
+      setTimeout(() => {
+        cartIcon.style.animation = 'shake .3s ease';
+      }, 10);
+    }
+  }
+  requestAnimationFrame(fly);
+
+  showNotification("🛒 " + product.name + " به سبد اضافه شد");
+}
+
+// CSS انیمیشن shake
+const shakeStyle = document.createElement('style');
+shakeStyle.textContent = `@keyframes shake { 0%,100%{transform:translateX(0)} 20%{transform:translateX(-5px)} 60%{transform:translateX(5px)} 80%{transform:translateX(-3px)} }`;
+document.head.appendChild(shakeStyle);
+
+/* ============================================
+   مقایسه‌گر
+   ============================================ */
+function toggleCompare(id, btn) {
+  const idx = appState.compareList.indexOf(id);
+  if (idx === -1) {
+    if (appState.compareList.length >= 3) {
+      showNotification("⚠️ حداکثر ۳ محصول قابل مقایسه است");
+      return;
+    }
+    appState.compareList.push(id);
+    btn.classList.add('compare-active');
+  } else {
+    appState.compareList.splice(idx, 1);
+    btn.classList.remove('compare-active');
+  }
+  updateCompareBar();
+}
+
+function updateCompareBar() {
+  const bar = document.getElementById('compare-bar');
+  const items = document.getElementById('compare-items');
+
+  if (appState.compareList.length === 0) {
+    bar.classList.remove('visible');
+    return;
+  }
+  bar.classList.add('visible');
+
+  items.innerHTML = appState.compareList.map(id => {
+    const p = products.find(x => x.id === id);
+    return `<div class="compare-item-chip">${p.emoji} ${p.name} <button onclick="removeFromCompare(${id})">✕</button></div>`;
+  }).join('');
+}
+
+function removeFromCompare(id) {
+  appState.compareList = appState.compareList.filter(x => x !== id);
+  document.querySelectorAll('.card-action-btn[data-id="' + id + '"]').forEach(b => b.classList.remove('compare-active'));
+  updateCompareBar();
+}
+
+function clearCompare() {
+  appState.compareList.forEach(id => {
+    document.querySelectorAll('.card-action-btn[data-id="' + id + '"]').forEach(b => b.classList.remove('compare-active'));
+  });
+  appState.compareList = [];
+  updateCompareBar();
+}
+
+function openCompare() {
+  if (appState.compareList.length < 2) {
+    showNotification("⚠️ حداقل ۲ محصول انتخاب کنید");
+    return;
+  }
+  const modal = document.getElementById('compare-modal');
+  const tableEl = document.getElementById('compare-table');
+  modal.classList.add('open');
+
+  const ps = appState.compareList.map(id => products.find(p => p.id === id));
+  const specs = ['نام', 'دسته‌بندی', 'قیمت', 'مشخصات', 'سوکت', 'فرکانس', 'هسته', 'مصرف برق'];
+  const vals = [
+    ps.map(p => p.name),
+    ps.map(p => getCatLabel(p.category)),
+    ps.map(p => p.priceStr + ' تومان'),
+    ps.map(p => p.specs),
+    ps.map(p => p.socket || '—'),
+    ps.map(p => p.freq || '—'),
+    ps.map(p => p.cores ? p.cores.toLocaleString() : '—'),
+    ps.map(p => p.tdp ? p.tdp + 'W' : '—')
+  ];
+
+  let html = '<table><thead><tr><th>مشخصه</th>';
+  ps.forEach(p => html += `<th>${p.emoji} ${p.name}</th>`);
+  html += '</tr></thead><tbody>';
+
+  specs.forEach((s, si) => {
+    html += `<tr><td style="color:var(--accent-cyan);font-weight:700">${s}</td>`;
+    vals[si].forEach(v => html += `<td class="typed-cell">${v}</td>`);
+    html += '</tr>';
+  });
+  html += '</tbody></table>';
+  tableEl.innerHTML = html;
+
+  // افکت تایپ روی سلول‌ها
+  setTimeout(() => {
+    document.querySelectorAll('.typed-cell').forEach((cell, i) => {
+      const text = cell.textContent;
+      cell.textContent = '';
+      let j = 0;
+      const interval = setInterval(() => {
+        if (j < text.length) {
+          cell.textContent += text[j++];
+        } else clearInterval(interval);
+      }, 30 + i * 5);
+    });
+  }, 200);
+}
+
+/* ============================================
+   بنچمارک ترمینال
+   ============================================ */
+let currentBenchProduct = null;
+const benchLines = [
+  "در حال مقداردهی اولیه محیط تست...",
+  "لود کردن ماژول‌های CPU...",
+  "آماده‌سازی تست سینگل کور...",
+  "در حال اجرای Cinebench R23...",
+  "آنالیز داده‌های حرارتی...",
+  "تست رندرینگ مولتی‌تردد...",
+  "اعمال استرس تست ۱۰۰%...",
+  "محاسبه امتیاز نهایی..."
+];
+
+function openBenchmark(id) {
+  currentBenchProduct = products.find(p => p.id === id);
+  document.getElementById('benchmark-product-name').textContent = currentBenchProduct.name;
+  document.getElementById('terminal').innerHTML = '';
+  document.getElementById('benchmark-score').style.display = 'none';
+  document.getElementById('start-benchmark').style.display = 'block';
+  document.getElementById('benchmark-modal').classList.add('open');
+}
+
+async function startBenchmark() {
+  document.getElementById('start-benchmark').style.display = 'none';
+  const terminal = document.getElementById('terminal');
+
+  for (let i = 0; i < benchLines.length; i++) {
+    await new Promise(r => setTimeout(r, 400 + Math.random() * 600));
+    const line = document.createElement('div');
+    line.className = 'terminal-line';
+    const progress = Math.floor(Math.random() * 30 + i * 12);
+    line.innerHTML = `<span class="prompt">galaxy@bench:~$ </span>${benchLines[i]} [${progress}%]`;
+    terminal.appendChild(line);
+    terminal.scrollTop = terminal.scrollHeight;
+  }
+
+  await new Promise(r => setTimeout(r, 500));
+  const line = document.createElement('div');
+  line.className = 'terminal-line';
+  line.innerHTML = '<span style="color:#FFD700">✓ بنچمارک تکمیل شد!</span>';
+  terminal.appendChild(line);
+
+  // نمایش امتیاز
+  const score = Math.floor(8000 + Math.random() * 15000);
+  document.getElementById('benchmark-score').style.display = 'block';
+
+  let currentScore = 0;
+  const scoreEl = document.getElementById('score-number');
+  const interval = setInterval(() => {
+    currentScore += Math.floor(score / 60);
+    scoreEl.textContent = currentScore.toLocaleString();
+    if (currentScore >= score) {
+      scoreEl.textContent = score.toLocaleString();
+      clearInterval(interval);
+      launchConfetti();
+    }
+  }, 30);
+}
+
+// کنفتی ساده
+function launchConfetti() {
+  const colors = ['#8A2BE2', '#00FFFF', '#FFD700', '#FF3366', '#00FF88'];
+  for (let i = 0; i < 60; i++) {
+    setTimeout(() => {
+      const c = document.createElement('div');
+      c.style.cssText = `
+        position:fixed; z-index:9999;
+        width:8px; height:8px;
+        border-radius:${Math.random() > .5 ? '50%' : '0'};
+        background:${colors[Math.floor(Math.random()*colors.length)]};
+        left:${Math.random()*100}vw; top:0;
+        animation: confettiFall ${1+Math.random()}s ease-out forwards;
+        pointer-events:none;
+      `;
+      document.body.appendChild(c);
+      setTimeout(() => c.remove(), 2000);
+    }, i * 30);
+  }
+}
+const confettiCSS = document.createElement('style');
+confettiCSS.textContent = `@keyframes confettiFall { to { transform: translateY(100vh) rotate(${Math.random()*720}deg); opacity:0; } }`;
+document.head.appendChild(confettiCSS);
+
+/* ============================================
+   نمای ۳۶۰ درجه
+   ============================================ */
+let view360Product = null;
+let view360Angle = 0;
+let isDragging360 = false;
+let lastX360 = 0;
+
+function open360(id) {
+  view360Product = products.find(p => p.id === id);
+  document.getElementById('view360-product-name').textContent = view360Product.name;
+  document.getElementById('view360-modal').classList.add('open');
+  draw360();
+}
+
+function draw360() {
+  const canvas = document.getElementById('viewer360-canvas');
+  const ctx = canvas.getContext('2d');
+  const w = canvas.parentElement.offsetWidth;
+  const h = 300;
+  canvas.width = w; canvas.height = h;
+
+  function render() {
+    ctx.clearRect(0, 0, w, h);
+
+    // پس‌زمینه
+    ctx.fillStyle = '#0A0A0A';
+    ctx.fillRect(0, 0, w, h);
+
+    // شبکه
+    ctx.strokeStyle = 'rgba(138,43,226,0.1)';
+    ctx.lineWidth = 1;
+    for (let x = 0; x < w; x += 30) {
+      ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
+    }
+    for (let y = 0; y < h; y += 30) {
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+    }
+
+    // مدل ساده
+    const cx = w / 2, cy = h / 2;
+    const a = view360Angle;
+
+    if (view360Product?.category === 'gpu') {
+      // مدل کارت گرافیک
+      const px = Math.cos(a) * 80;
+      ctx.save();
+      ctx.translate(cx, cy);
+
+      // پانل اصلی
+      const grad = ctx.createLinearGradient(-90 + px * 0.3, -40, 90 + px * 0.3, 40);
+      grad.addColorStop(0, '#1A1A2E');
+      grad.addColorStop(0.5, '#16213E');
+      grad.addColorStop(1, '#0F3460');
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.roundRect(-90 + px * 0.3, -40, 180, 80, 8);
+      ctx.fill();
+      ctx.strokeStyle = '#00FFFF';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      // فن
+      for (let f = 0; f < 2; f++) {
+        const fx = -40 + f * 60 + px * 0.2;
+        ctx.beginPath();
+        ctx.arc(fx, 0, 28, 0, Math.PI * 2);
+        ctx.strokeStyle = 'rgba(0,255,255,0.4)';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        for (let b = 0; b < 6; b++) {
+          const ba = (b / 6 * Math.PI * 2) + a * 2;
+          ctx.beginPath();
+          ctx.moveTo(fx, 0);
+          ctx.lineTo(fx + Math.cos(ba) * 22, Math.sin(ba) * 22);
+          ctx.strokeStyle = 'rgba(0,200,255,0.3)';
+          ctx.lineWidth = 3;
+          ctx.stroke();
+        }
+      }
+
+      // لوگو
+      ctx.fillStyle = '#00FFFF';
+      ctx.font = 'bold 12px monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText(view360Product.name.substring(0, 10), px * 0.1, 4);
+
+      ctx.restore();
+    } else {
+      // مدل کیس
+      const w2 = 80 + Math.abs(Math.cos(a)) * 40;
+      const h2 = 120;
+      ctx.save();
+      ctx.translate(cx, cy);
+
+      const grad = ctx.createLinearGradient(-w2/2, -h2/2, w2/2, h2/2);
+      grad.addColorStop(0, '#1A1A2E');
+      grad.addColorStop(1, '#0A0A1A');
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.roundRect(-w2/2, -h2/2, w2, h2, 6);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(138,43,226,0.6)';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      // پنل شیشه
+      if (Math.cos(a) > 0) {
+        ctx.fillStyle = 'rgba(0,255,255,0.05)';
+        ctx.beginPath();
+        ctx.roundRect(-w2/2 + 8, -h2/2 + 8, w2 - 16, h2 - 16, 4);
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(0,255,255,0.2)';
+        ctx.stroke();
+      }
+
+      // LED
+      for (let i = 0; i < 3; i++) {
+        ctx.beginPath();
+        ctx.arc(-w2/2 + 15, -h2/2 + 20 + i * 30, 3, 0, Math.PI * 2);
+        ctx.fillStyle = i === 0 ? '#00FF88' : '#8A2BE2';
+        ctx.fill();
+        ctx.shadowColor = ctx.fillStyle;
+        ctx.shadowBlur = 8;
+        ctx.fill();
+        ctx.shadowBlur = 0;
+      }
+
+      ctx.restore();
+    }
+
+    if (!document.getElementById('view360-modal').classList.contains('open')) return;
+    requestAnimationFrame(render);
+  }
+  render();
+
+  // کنترل درگ
+  const container = document.getElementById('viewer360');
+  container.onmousedown = e => { isDragging360 = true; lastX360 = e.clientX; };
+  container.onmousemove = e => {
+    if (!isDragging360) return;
+    view360Angle += (e.clientX - lastX360) * 0.015;
+    lastX360 = e.clientX;
+  };
+  container.onmouseup = () => isDragging360 = false;
+
+  // لمس موبایل
+  container.ontouchstart = e => { isDragging360 = true; lastX360 = e.touches[0].clientX; };
+  container.ontouchmove = e => {
+    if (!isDragging360) return;
+    view360Angle += (e.touches[0].clientX - lastX360) * 0.015;
+    lastX360 = e.touches[0].clientX;
+  };
+  container.ontouchend = () => isDragging360 = false;
+
+  // چرخش خودکار
+  setInterval(() => {
+    if (!isDragging360) view360Angle += 0.01;
+  }, 16);
+}
+
+/* ============================================
+   PC Builder Modal
+   ============================================ */
+let builderStep = 0;
+let builderSelections = {};
+
+function openBuilderModal() {
+  document.getElementById('builder-modal').classList.add('open');
+  builderStep = 0;
+  builderSelections = {};
+  renderBuilderStep();
+}
+function closeBuilderModal() {
+  document.getElementById('builder-modal').classList.remove('open');
+}
+
+function renderBuilderStep() {
+  // breadcrumbs
+  const stepsEl = document.getElementById('builder-steps');
+  stepsEl.innerHTML = builderData.steps.map((s, i) => `
+    <div class="builder-step-dot ${i === builderStep ? 'active' : i < builderStep ? 'done' : ''}">
+      ${i < builderStep ? '✓' : i + 1}. ${s}
+    </div>
+  `).join('');
+
+  // گزینه‌ها
+  const opts = document.getElementById('builder-options');
+  opts.innerHTML = builderData.options[builderStep].map((opt, i) => `
+    <div class="builder-option ${builderSelections[builderStep] === i ? 'selected' : ''}"
+         onclick="selectBuilderOpt(${i})">
+      <div style="font-size:2rem;margin-bottom:8px">${opt.emoji}</div>
+      <div class="opt-name">${opt.name}</div>
+      <div class="opt-price">${(opt.price/1000000).toFixed(1)} میلیون تومان</div>
+      <div class="opt-socket">${opt.socket || opt.ram || opt.watt + 'W' || ''}</div>
+    </div>
+  `).join('');
+
+  // بروزرسانی قیمت کل
+  let total = 0;
+  Object.keys(builderSelections).forEach(step => {
+    total += builderData.options[step][builderSelections[step]].price;
+  });
+  document.getElementById('builder-total').textContent =
+    total > 0 ? (total/1000000).toFixed(1) + ' میلیون تومان' : '۰ تومان';
+
+  // دکمه قبلی
+  document.getElementById('builder-prev').style.display = builderStep > 0 ? 'block' : 'none';
+
+  // بررسی سازگاری
+  checkCompat();
+}
+
+function selectBuilderOpt(i) {
+  builderSelections[builderStep] = i;
+  renderBuilderStep();
+}
+
+// بررسی سازگاری CPU <-> مادربرد
+function checkCompat() {
+  const compat = document.getElementById('compat-indicator');
+  if (builderStep === 1 && builderSelections[0] !== undefined) {
+    const cpu = builderData.options[0][builderSelections[0]];
+    const mb = builderData.options[1][builderSelections[builderStep]];
+    if (mb && cpu.socket !== mb.socket) {
+      compat.style.display = 'block';
+      compat.className = 'compat-indicator err';
+      compat.textContent = `⚠️ ناسازگاری: سوکت CPU (${cpu.socket}) با مادربرد (${mb.socket}) مطابقت ندارد!`;
+    } else if (mb) {
+      compat.style.display = 'block';
+      compat.className = 'compat-indicator ok';
+      compat.textContent = `✓ سازگار: سوکت ${cpu.socket} با این مادربرد مطابقت دارد`;
+    } else {
+      compat.style.display = 'none';
+    }
+  } else {
+    compat.style.display = 'none';
+  }
+}
+
+function builderNext() {
+  if (builderSelections[builderStep] === undefined) {
+    showNotification("⚠️ لطفاً یک گزینه انتخاب کنید");
+    return;
+  }
+  if (builderStep < builderData.steps.length - 1) {
+    builderStep++;
+    renderBuilderStep();
+  } else {
+    // اتمام
+    let total = 0;
+    Object.keys(builderSelections).forEach(step => {
+      total += builderData.options[step][builderSelections[step]].price;
+    });
+    document.getElementById('builder-options').style.display = 'none';
+    document.getElementById('builder-steps').style.display = 'none';
+    document.getElementById('compat-indicator').style.display = 'none';
+    document.getElementById('builder-total').closest('.builder-total').style.display = 'none';
+    document.querySelector('#builder-modal [style*="display:flex"]').style.display = 'none';
+    const complete = document.getElementById('builder-complete');
+    complete.style.display = 'block';
+    document.getElementById('final-price').textContent = (total/1000000).toFixed(1) + ' میلیون تومان';
+    launchConfetti();
+  }
+}
+
+function builderPrev() {
+  if (builderStep > 0) {
+    builderStep--;
+    renderBuilderStep();
+  }
+}
+
+/* ============================================
+   چت‌بات
+   ============================================ */
+function toggleChatbox() {
+  const box = document.getElementById('chatbox');
+  box.classList.toggle('open');
+}
+
+const chatAnswers = {
+  'گیمینگ': `برای سیستم گیمینگ ۵۰ میلیون پیشنهاد ما:<br>🔴 <b>AMD Ryzen 9 7950X</b> (۲۴ میلیون)<br>💜 <b>RTX 4070 Ti</b> (۵۲ میلیون)<br>⚡ رم DDR5 32GB (۸ میلیون)<br>جمع: ~۸۴ میلیون (اگه بودجه بیشتر داری)`,
+  'cpu': `بهترین CPU الان:<br>۱. Intel i9-14900K - ۲۸.۵ میلیون<br>۲. AMD Ryzen 9 7950X - ۲۴ میلیون<br>برای گیمینگ i9 و برای رندرینگ Ryzen 9 بهتره`,
+  'rtx': `RTX 4080 Super:<br>• ۱۶GB GDDR6X<br>• سرعت: ۲.۵ گیگاهرتز<br>• مصرف: ۳۲۰W<br><br>RTX 4090:<br>• ۲۴GB GDDR6X<br>• ۳۰% قوی‌تر<br>• مصرف: ۴۵۰W<br>• ۶۰ میلیون گران‌تر`,
+  'default': 'ببخشید، جواب این سوال رو ندارم. می‌تونی سوالتو عوض کنی؟ 🤔'
+};
+
+function sendQuickMsg(btn) {
+  addUserMsg(btn.textContent);
+  setTimeout(() => {
+    let reply = chatAnswers.default;
+    const txt = btn.textContent;
+    if (txt.includes('گیمینگ')) reply = chatAnswers['گیمینگ'];
+    else if (txt.includes('CPU')) reply = chatAnswers['cpu'];
+    else if (txt.includes('RTX')) reply = chatAnswers['rtx'];
+    addBotMsg(reply);
+  }, 600);
+}
+
+function sendChatMsg() {
+  const input = document.getElementById('chat-input');
+  const txt = input.value.trim();
+  if (!txt) return;
+  addUserMsg(txt);
+  input.value = '';
+
+  setTimeout(() => {
+    let reply = chatAnswers.default;
+    if (txt.includes('گیمینگ') || txt.includes('بازی')) reply = chatAnswers['گیمینگ'];
+    else if (txt.toLowerCase().includes('cpu') || txt.includes('پردازنده')) reply = chatAnswers['cpu'];
+    else if (txt.toLowerCase().includes('rtx') || txt.toLowerCase().includes('gpu') || txt.includes('گرافیک')) reply = chatAnswers['rtx'];
+    addBotMsg(reply);
+  }, 700);
+}
+
+function addUserMsg(txt) {
+  const msgs = document.getElementById('chatbox-msgs');
+  const div = document.createElement('div');
+  div.className = 'chat-msg user';
+  div.textContent = txt;
+  msgs.appendChild(div);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+function addBotMsg(html) {
+  const msgs = document.getElementById('chatbox-msgs');
+  const div = document.createElement('div');
+  div.className = 'chat-msg bot';
+  msgs.appendChild(div);
+  msgs.scrollTop = msgs.scrollHeight;
+
+  // افکت تایپ
+  let i = 0;
+  const plain = html.replace(/<[^>]+>/g, '');
+  const interval = setInterval(() => {
+    div.innerHTML = html.substring(0, i * 3);
+    i++;
+    msgs.scrollTop = msgs.scrollHeight;
+    if (i * 3 >= html.length) {
+      div.innerHTML = html;
+      clearInterval(interval);
+    }
+  }, 20);
+}
+
+/* ============================================
+   GSAP ScrollTrigger - انیمیشن‌های اسکرول
+   ============================================ */
+gsap.registerPlugin(ScrollTrigger);
+
+// انیمیشن محو شدن منظومه
+gsap.to('#hero', {
+  scrollTrigger: {
+    trigger: '#hero',
+    start: 'top top',
+    end: 'bottom top',
+    scrub: true
+  },
+  scale: 0.5,
+  opacity: 0.3
+});
+
+// ظاهر شدن نوار ناوبری
+ScrollTrigger.create({
+  trigger: '#products',
+  start: 'top 80%',
+  onEnter: () => document.getElementById('main-nav').classList.add('visible'),
+  onLeaveBack: () => document.getElementById('main-nav').classList.remove('visible')
+});
+
+// Timeline راهنمای اسمبل
+ScrollTrigger.create({
+  trigger: '#assembly-guide',
+  start: 'top 70%',
+  end: 'bottom 30%',
+  scrub: 1,
+  onUpdate: self => {
+    const progress = self.progress;
+    const items = document.querySelectorAll('.timeline-item');
+    const totalH = document.querySelector('.timeline').offsetHeight;
+    document.getElementById('timeline-progress').style.height = (progress * 100) + '%';
+
+    items.forEach((item, i) => {
+      const threshold = i / items.length;
+      if (progress > threshold) {
+        item.classList.add('active');
+        gsap.to(item, { opacity: 1, x: 0, duration: .4 });
+      }
+    });
+  }
+});
+
+/* ============================================
+   تغییر تم تاریک/روشن
+   ============================================ */
+document.getElementById('theme-toggle').addEventListener('click', () => {
+  const body = document.body;
+  body.style.transition = 'background 1s, color 1s';
+  body.classList.toggle('light-mode');
+  appState.theme = body.classList.contains('light-mode') ? 'light' : 'dark';
+  document.getElementById('theme-toggle').textContent =
+    appState.theme === 'light' ? '🌙 تم تاریک' : '☀️ تم روشن';
+});
+
+/* ============================================
+   منوی موبایل
+   ============================================ */
+document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+  document.getElementById('mobile-menu').classList.toggle('open');
+});
+
+/* ============================================
+   نوتیفیکیشن
+   ============================================ */
+function showNotification(msg) {
+  const existing = document.querySelector('.notification');
+  if (existing) existing.remove();
+
+  const n = document.createElement('div');
+  n.className = 'notification';
+  n.textContent = msg;
+  document.body.appendChild(n);
+  setTimeout(() => n.classList.add('show'), 10);
+  setTimeout(() => {
+    n.classList.remove('show');
+    setTimeout(() => n.remove(), 300);
+  }, 2500);
+}
+
+/* ============================================
+   ستاره‌های فوتر
+   ============================================ */
+function initStars() {
+  const canvas = document.getElementById('stars-canvas');
+  const footer = document.getElementById('footer');
+  const ctx = canvas.getContext('2d');
+
+  canvas.width = footer.offsetWidth;
+  canvas.height = footer.offsetHeight;
+
+  const stars = Array.from({ length: 150 }, () => ({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
+    r: Math.random() * 1.5,
+    a: Math.random(),
+    speed: Math.random() * 0.005
+  }));
+
+  function drawStars() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    stars.forEach(s => {
+      s.a += s.speed;
+      const alpha = (Math.sin(s.a) + 1) / 2 * 0.8;
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(255,255,255,${alpha})`;
+      ctx.fill();
+    });
+    requestAnimationFrame(drawStars);
+  }
+  drawStars();
+}
+
+/* ============================================
+   شروع برنامه
+   ============================================ */
+/* ============================================
+   توابع جدید
+   ============================================ */
+
+function closeAnnBar() {
+  const bar = document.getElementById('announcement-bar');
+  bar.style.height = bar.offsetHeight + 'px';
+  bar.style.overflow = 'hidden';
+  bar.style.transition = 'height .3s, opacity .3s';
+  setTimeout(() => { bar.style.height = '0'; bar.style.opacity = '0'; }, 10);
+  setTimeout(() => {
+    bar.style.display = 'none';
+    document.getElementById('main-nav').classList.add('ann-hidden');
+  }, 320);
+}
+
+function formatDiscountPrice(price, discount) {
+  const discounted = Math.round(price * (1 - discount / 100));
+  if (discounted >= 1000000) return (discounted / 1000000).toFixed(1) + ' میلیون';
+  return (discounted / 1000).toFixed(0) + ' هزار';
+}
+
+/* ============================================
+   Flash Deals
+   ============================================ */
+const dealsData = [
+  {
+    name: "RTX 4090 Founders Edition",
+    emoji: "🔥",
+    img: "https://images.unsplash.com/photo-1625842268584-8f3296236761?w=400&h=240&fit=crop",
+    oldPrice: "۱۴۵ میلیون",
+    newPrice: "۱۲۳.۲ میلیون",
+    discount: 15,
+    sold: 73,
+    total: 100
+  },
+  {
+    name: "Samsung DDR5 32GB Kit",
+    emoji: "⚡",
+    img: "https://images.unsplash.com/photo-1562976540-1502c2145186?w=400&h=240&fit=crop",
+    oldPrice: "۸.۲ میلیون",
+    newPrice: "۷.۴ میلیون",
+    discount: 10,
+    sold: 45,
+    total: 60
+  },
+  {
+    name: "Lian Li O11 Dynamic EVO",
+    emoji: "🏠",
+    img: "https://images.unsplash.com/photo-1587202372775-e229f172b9d7?w=400&h=240&fit=crop",
+    oldPrice: "۱۲ میلیون",
+    newPrice: "۱۱.۰ میلیون",
+    discount: 8,
+    sold: 28,
+    total: 50
+  },
+  {
+    name: "Intel Core i9-14900K Bundle",
+    emoji: "💎",
+    img: "https://images.unsplash.com/photo-1518770660439-4636190af475?w=400&h=240&fit=crop",
+    oldPrice: "۲۸.۵ میلیون",
+    newPrice: "۲۵.۶ میلیون",
+    discount: 10,
+    sold: 19,
+    total: 30
+  }
+];
+
+function buildDeals() {
+  const grid = document.getElementById('deals-grid');
+  if (!grid) return;
+  grid.innerHTML = dealsData.map(d => `
+    <div class="deal-card">
+      <div class="deal-img">
+        <img src="${d.img}" alt="${d.name}" loading="lazy"
+          onload="this.classList.add('loaded')"
+          onerror="this.style.display='none'">
+        <span class="deal-emoji">${d.emoji}</span>
+        <div class="deal-badge">%${d.discount} تخفیف</div>
+      </div>
+      <div class="deal-body">
+        <div class="deal-name">${d.name}</div>
+        <div class="deal-price-row">
+          <span class="deal-new-price">${d.newPrice} تومان</span>
+          <span class="deal-old-price">${d.oldPrice}</span>
+        </div>
+        <div class="deal-progress-wrap">
+          <div class="deal-progress-label">فروش رفته: ${d.sold} از ${d.total} عدد</div>
+          <div class="deal-progress-bar">
+            <div class="deal-progress-fill" style="width:0%" data-width="${Math.round(d.sold/d.total*100)}%"></div>
+          </div>
+        </div>
+        <button class="add-to-cart-btn" style="width:100%;padding:10px" onclick="showNotification('🛒 ' + '${d.name}' + ' به سبد اضافه شد')">🛒 خرید آفری</button>
+      </div>
+    </div>
+  `).join('');
+
+  // انیمیشن progress bars
+  setTimeout(() => {
+    document.querySelectorAll('.deal-progress-fill').forEach(el => {
+      el.style.width = el.dataset.width;
+    });
+  }, 300);
+}
+
+/* ============================================
+   Countdown Timer
+   ============================================ */
+function startCountdown() {
+  let h = 8, m = 34, s = 22;
+  setInterval(() => {
+    s--;
+    if (s < 0) { s = 59; m--; }
+    if (m < 0) { m = 59; h--; }
+    if (h < 0) { h = 23; m = 59; s = 59; }
+    const th = document.getElementById('t-h');
+    const tm = document.getElementById('t-m');
+    const ts = document.getElementById('t-s');
+    if (th) th.textContent = String(h).padStart(2,'0');
+    if (tm) tm.textContent = String(m).padStart(2,'0');
+    if (ts) ts.textContent = String(s).padStart(2,'0');
+  }, 1000);
+}
+
+/* ============================================
+   Stats Counter Animation
+   ============================================ */
+function initStatsCounter() {
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const el = entry.target;
+        const target = parseInt(el.dataset.target);
+        const suffix = el.dataset.suffix || '+';
+        let cur = 0;
+        const step = target / 60;
+        const interval = setInterval(() => {
+          cur = Math.min(cur + step, target);
+          el.textContent = Math.floor(cur).toLocaleString('fa-IR') + suffix;
+          if (cur >= target) {
+            el.textContent = target.toLocaleString('fa-IR') + suffix;
+            clearInterval(interval);
+          }
+        }, 25);
+        obs.unobserve(el);
+      }
+    });
+  }, { threshold: 0.5 });
+  document.querySelectorAll('.stat-num[data-target]').forEach(el => obs.observe(el));
+}
+
+/* ============================================
+   نظرات مشتریان
+   ============================================ */
+const reviewsData = [
+  {
+    name: "علی رضایی", avatar: "👨‍💻",
+    avatarImg: "https://images.unsplash.com/photo-1599566150163-29194dcaad36?w=100&h=100&fit=crop&crop=face",
+    product: "Intel Core i9-14900K",
+    stars: 5, date: "۱۴۰۳/۰۸/۱۵", verified: true,
+    text: "قطعه‌ای که خریدم کاملاً اصل بود و با گارانتی کامل تحویل داده شد. عملکرد فوق‌العاده در رندرینگ و بازی. گلکسی‌تک بهترین فروشگاه آنلاینیه که باهاش کار کردم."
+  },
+  {
+    name: "مریم احمدی", avatar: "👩‍🎨",
+    avatarImg: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop&crop=face",
+    product: "NVIDIA RTX 4090",
+    stars: 5, date: "۱۴۰۳/۰۸/۰۲", verified: true,
+    text: "RTX 4090 رو برای کار طراحی سه‌بعدی خریدم. ارسال خیلی سریع بود و بسته‌بندی حرفه‌ای. رنگ‌ها و جزئیاتی که این کارت نشون میده حرف نداره!"
+  },
+  {
+    name: "سینا محمدی", avatar: "🧑‍💼",
+    avatarImg: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=face",
+    product: "ASUS ROG Z790 Apex",
+    stars: 4, date: "۱۴۰۳/۰۷/۲۸", verified: true,
+    text: "مادربرد Z790 عالیه. نصب آسان و پشتیبانی خوبی داشت. قیمتش نسبت به جاهای دیگه بهتر بود. یه ستاره کم کردم چون ارسال یه روز تأخیر داشت."
+  },
+  {
+    name: "نیلوفر حسینی", avatar: "👩‍💻",
+    avatarImg: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop&crop=face",
+    product: "Samsung DDR5 32GB",
+    stars: 5, date: "۱۴۰۳/۰۷/۱۵", verified: true,
+    text: "رم DDR5 کاملاً با مادربردم سازگار بود و XMP به راحتی فعال شد. سیستم خیلی روون‌تر شده. پشتیبانی فنی گلکسی‌تک هم کمک زیادی کرد."
+  },
+  {
+    name: "رضا کریمی", avatar: "👨‍🔧",
+    avatarImg: "https://images.unsplash.com/photo-1568602471122-7832951cc4c5?w=100&h=100&fit=crop&crop=face",
+    product: "Lian Li O11 Dynamic EVO",
+    stars: 5, date: "۱۴۰۳/۰۷/۰۵", verified: false,
+    text: "کیس O11 بینظیره. کابل‌کشی خیلی راحته و از ۸ فن 120mm استفاده کردم. سیستم خنک و آروم شد. گلکسی‌تک هم قیمت خوبی داده بود."
+  },
+  {
+    name: "زهرا اکبری", avatar: "👩‍🏫",
+    avatarImg: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&h=100&fit=crop&crop=face",
+    product: "AMD Ryzen 9 7950X",
+    stars: 5, date: "۱۴۰۳/۰۶/۲۰", verified: true,
+    text: "Ryzen 9 7950X برای ادیت ویدئو ۸K معرکه‌ست. همزمان چند برنامه سنگین رو راحت اجرا می‌کنم. ارسال سریع و بسته‌بندی محکم. ممنون گلکسی‌تک!"
+  }
+];
+
+function buildReviews() {
+  const wrapper = document.getElementById('reviews-wrapper');
+  if (!wrapper) return;
+  wrapper.innerHTML = reviewsData.map(r => `
+    <div class="swiper-slide" style="height:auto">
+      <div class="review-card">
+        <div class="review-header">
+          <div class="review-avatar">
+            <img src="${r.avatarImg}" alt="${r.name}" loading="lazy"
+              onerror="this.style.display='none';this.parentElement.textContent='${r.avatar}'">
+          </div>
+          <div class="review-info">
+            <div class="review-name">${r.name} ${r.verified ? '<span class="verified-badge">✓ خرید تأیید شده</span>' : ''}</div>
+            <div class="review-product">${r.product}</div>
+            <div class="review-stars">${'★'.repeat(r.stars)}${'☆'.repeat(5-r.stars)}</div>
+          </div>
+        </div>
+        <div class="review-text">${r.text}</div>
+        <div class="review-date">${r.date}</div>
+      </div>
+    </div>
+  `).join('');
+
+  // init swiper
+  new Swiper('#reviews-swiper', {
+    slidesPerView: 1,
+    spaceBetween: 20,
+    pagination: { el: '.swiper-pagination', clickable: true },
+    breakpoints: {
+      640: { slidesPerView: 2 },
+      1024: { slidesPerView: 3 }
+    },
+    autoplay: { delay: 5000, disableOnInteraction: false }
+  });
+}
+
+function subscribeNewsletter() {
+  const input = document.getElementById('newsletter-email');
+  if (!input.value || !input.value.includes('@')) {
+    showNotification("⚠️ لطفاً یک ایمیل معتبر وارد کنید");
+    return;
+  }
+  showNotification("✅ با موفقیت عضو خبرنامه شدید! 🎉");
+  input.value = '';
+}
+
+/* ============================================
+   مودال سبد خرید - باز کردن
+   ============================================ */
+document.getElementById('cart-icon').addEventListener('click', () => {
+  renderCartModal();
+  document.getElementById('cart-modal').classList.add('open');
+});
+
+function renderCartModal() {
+  const list = document.getElementById('cart-items-list');
+  if (appState.cart.length === 0) {
+    list.innerHTML = `<div class="cart-empty"><div class="cart-empty-icon">🛒</div><div>سبد خرید خالی است</div><div style="font-size:.8rem;margin-top:6px;color:var(--accent-cyan)">محصولات رو اضافه کن!</div></div>`;
+    document.getElementById('cart-total-price').textContent = '۰ تومان';
+    return;
+  }
+
+  let total = 0;
+  list.innerHTML = appState.cart.map(item => {
+    const product = products.find(p => p.id === item.id);
+    if (!product) return '';
+    const effectivePrice = product.discount ? Math.round(product.price * (1 - product.discount / 100)) : product.price;
+    const itemTotal = effectivePrice * item.qty;
+    total += itemTotal;
+    const priceDisplay = effectivePrice >= 1000000 ? (effectivePrice/1000000).toFixed(1) + ' میلیون' : (effectivePrice/1000).toFixed(0) + ' هزار';
+    return `
+      <div class="cart-item">
+        <div class="cart-item-emoji">${product.emoji}</div>
+        <div class="cart-item-info">
+          <div class="cart-item-name">${product.name}</div>
+          <div class="cart-item-price">${priceDisplay} تومان × ${item.qty}</div>
+        </div>
+        <div class="cart-item-qty">
+          <button class="cart-qty-btn" onclick="changeQty(${item.id},-1)">−</button>
+          <span class="cart-qty-num">${item.qty}</span>
+          <button class="cart-qty-btn" onclick="changeQty(${item.id},1)">+</button>
+        </div>
+        <button class="cart-remove-btn" onclick="removeFromCart(${item.id})">✕</button>
+      </div>
+    `;
+  }).join('');
+
+  const totalM = total >= 1000000 ? (total/1000000).toFixed(1) + ' میلیون' : (total/1000).toFixed(0) + ' هزار';
+  document.getElementById('cart-total-price').textContent = totalM + ' تومان';
+}
+
+function changeQty(id, delta) {
+  const item = appState.cart.find(i => i.id === id);
+  if (!item) return;
+  item.qty += delta;
+  if (item.qty <= 0) removeFromCart(id);
+  else renderCartModal();
+  updateCartBadge();
+}
+
+function removeFromCart(id) {
+  appState.cart = appState.cart.filter(i => i.id !== id);
+  renderCartModal();
+  updateCartBadge();
+  showNotification("🗑️ محصول از سبد حذف شد");
+}
+
+function updateCartBadge() {
+  const total = appState.cart.reduce((s, i) => s + i.qty, 0);
+  document.getElementById('cart-count').textContent = total;
+}
+
+function goToDigikala() {
+  const totalAmount = appState.cart.reduce((s, item) => {
+    const product = products.find(p => p.id === item.id);
+    if (!product) return s;
+    const effectivePrice = product.discount ? Math.round(product.price * (1 - product.discount / 100)) : product.price;
+    return s + effectivePrice * item.qty;
+  }, 0);
+  showNotification("🛍️ در حال انتقال به دیجیکالا...");
+  setTimeout(() => {
+    window.open('https://www.digikala.com/search/?q=قطعات+کامپیوتر', '_blank');
+  }, 800);
+}
+
+/* ============================================
+   انیمیشن همراه - ربات اسکرول‌ریکتیو
+   ============================================ */
+(function initCompanion() {
+  const canvas = document.getElementById('companion-canvas');
+  const ctx = canvas.getContext('2d');
+  const speech = document.getElementById('companion-speech');
+  const companion = document.getElementById('companion');
+
+  let eyeOffsetY = 0;
+  let targetEyeY = 0;
+  let bobPhase = 0;
+  let scrollVelocity = 0;
+  let lastScroll = window.scrollY;
+  let blinkTimer = 0;
+  let isBlinking = false;
+  let speechTimeout = null;
+
+  const messages = [
+    "سلام! 👋 میتونم کمکت کنم؟",
+    "RTX 4090 خیلی قدرتمنده! 🔥",
+    "سبد خریدت رو چک کن! 🛒",
+    "تخفیف‌های ویژه منتظرته! ⚡",
+    "محصولات جدید اضافه شدن! 🆕",
+    "راهنمای اسمبل رو ببین! 🔧",
+  ];
+  let msgIdx = 0;
+
+  // نمایش پیام تصادفی هر ۸ ثانیه
+  setInterval(() => {
+    speech.textContent = messages[msgIdx % messages.length];
+    speech.classList.add('visible');
+    msgIdx++;
+    clearTimeout(speechTimeout);
+    speechTimeout = setTimeout(() => speech.classList.remove('visible'), 3500);
+  }, 8000);
+
+  // اولین پیام با تاخیر
+  setTimeout(() => {
+    speech.textContent = "سلام! 👋 خوش اومدی!";
+    speech.classList.add('visible');
+    setTimeout(() => speech.classList.remove('visible'), 3000);
+  }, 2000);
+
+  // واکنش به اسکرول
+  window.addEventListener('scroll', () => {
+    const currentScroll = window.scrollY;
+    const delta = currentScroll - lastScroll;
+    scrollVelocity = delta;
+    targetEyeY = Math.max(-6, Math.min(6, delta * 0.3));
+    lastScroll = currentScroll;
+
+    // کج شدن ربات هنگام اسکرول
+    const tilt = Math.max(-18, Math.min(18, delta * 0.5));
+    companion.style.transform = `rotate(${tilt}deg)`;
+    setTimeout(() => { companion.style.transform = 'rotate(0deg)'; }, 300);
+  });
+
+  function draw() {
+    const W = 80, H = 80;
+    ctx.clearRect(0, 0, W, H);
+
+    bobPhase += 0.06;
+    const bob = Math.sin(bobPhase) * 2.5;
+    eyeOffsetY += (targetEyeY - eyeOffsetY) * 0.12;
+    targetEyeY *= 0.85;
+
+    // بدنه ربات
+    const cx = W / 2, cy = H / 2 + bob;
+
+    // هاله درخشان
+    const glow = ctx.createRadialGradient(cx, cy, 10, cx, cy, 42);
+    glow.addColorStop(0, 'rgba(0,255,255,0.15)');
+    glow.addColorStop(1, 'transparent');
+    ctx.beginPath();
+    ctx.arc(cx, cy, 42, 0, Math.PI * 2);
+    ctx.fillStyle = glow;
+    ctx.fill();
+
+    // سر (دایره اصلی)
+    const bodyGrad = ctx.createRadialGradient(cx - 8, cy - 8, 2, cx, cy, 32);
+    bodyGrad.addColorStop(0, '#1a1a3e');
+    bodyGrad.addColorStop(0.6, '#0d0d2a');
+    bodyGrad.addColorStop(1, '#08082a');
+    ctx.beginPath();
+    ctx.arc(cx, cy, 30, 0, Math.PI * 2);
+    ctx.fillStyle = bodyGrad;
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(0,255,255,0.6)';
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    // گوش‌های آنتنی
+    ctx.strokeStyle = 'rgba(138,43,226,0.8)';
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(cx - 14, cy - 25); ctx.lineTo(cx - 20, cy - 36); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(cx + 14, cy - 25); ctx.lineTo(cx + 20, cy - 36); ctx.stroke();
+    // نوک آنتن
+    ctx.beginPath();
+    ctx.arc(cx - 20, cy - 37, 3, 0, Math.PI * 2);
+    ctx.fillStyle = '#8A2BE2';
+    ctx.shadowColor = '#8A2BE2';
+    ctx.shadowBlur = 8;
+    ctx.fill();
+    ctx.shadowBlur = 0;
+    ctx.beginPath();
+    ctx.arc(cx + 20, cy - 37, 3, 0, Math.PI * 2);
+    ctx.fill();
+
+    // چشم‌ها
+    blinkTimer++;
+    const isBlinkFrame = isBlinking && blinkTimer % 4 < 2;
+    if (blinkTimer > 120 && !isBlinking) {
+      isBlinking = true;
+      blinkTimer = 0;
+    }
+    if (isBlinking && blinkTimer > 8) {
+      isBlinking = false;
+      blinkTimer = 0;
+    }
+
+    const eyeH = isBlinkFrame ? 2 : 10;
+    const eyeEY = cy - 4 + eyeOffsetY;
+
+    // چشم چپ
+    const eyeL = ctx.createRadialGradient(cx - 10, eyeEY, 0, cx - 10, eyeEY, 7);
+    eyeL.addColorStop(0, '#FFFFFF');
+    eyeL.addColorStop(0.4, '#00FFFF');
+    eyeL.addColorStop(1, '#0088FF');
+    ctx.beginPath();
+    ctx.ellipse(cx - 10, eyeEY, 7, eyeH / 2, 0, 0, Math.PI * 2);
+    ctx.fillStyle = eyeL;
+    ctx.shadowColor = '#00FFFF';
+    ctx.shadowBlur = 10;
+    ctx.fill();
+    ctx.shadowBlur = 0;
+
+    // چشم راست
+    const eyeR = ctx.createRadialGradient(cx + 10, eyeEY, 0, cx + 10, eyeEY, 7);
+    eyeR.addColorStop(0, '#FFFFFF');
+    eyeR.addColorStop(0.4, '#00FFFF');
+    eyeR.addColorStop(1, '#0088FF');
+    ctx.beginPath();
+    ctx.ellipse(cx + 10, eyeEY, 7, eyeH / 2, 0, 0, Math.PI * 2);
+    ctx.fillStyle = eyeR;
+    ctx.shadowColor = '#00FFFF';
+    ctx.shadowBlur = 10;
+    ctx.fill();
+    ctx.shadowBlur = 0;
+
+    // دهان
+    ctx.beginPath();
+    ctx.arc(cx, cy + 8, 8, 0.2 * Math.PI, 0.8 * Math.PI);
+    ctx.strokeStyle = 'rgba(0,255,255,0.7)';
+    ctx.lineWidth = 2;
+    ctx.shadowColor = '#00FFFF';
+    ctx.shadowBlur = 6;
+    ctx.stroke();
+    ctx.shadowBlur = 0;
+
+    // LED پیشانی
+    const ledPhase = Math.sin(bobPhase * 2);
+    const ledAlpha = 0.5 + ledPhase * 0.5;
+    ctx.beginPath();
+    ctx.arc(cx, cy - 18, 4, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(138,43,226,${ledAlpha})`;
+    ctx.shadowColor = '#8A2BE2';
+    ctx.shadowBlur = 8 + ledPhase * 4;
+    ctx.fill();
+    ctx.shadowBlur = 0;
+
+    requestAnimationFrame(draw);
+  }
+  draw();
+
+  // کلیک روی ربات
+  companion.addEventListener('click', () => {
+    const msgs = ["چطور می‌تونم کمکت کنم؟ 🤖", "محصولات عالی داریم! ✨", "سبد خریدت آماده‌ست! 🛒", "سلام دوست من! 👋"];
+    speech.textContent = msgs[Math.floor(Math.random() * msgs.length)];
+    speech.classList.add('visible');
+    clearTimeout(speechTimeout);
+    speechTimeout = setTimeout(() => speech.classList.remove('visible'), 3000);
+  });
+})();
+
+/* Back-to-top */
+window.addEventListener('scroll', () => {
+  const btn = document.getElementById('back-to-top');
+  if (btn) btn.classList.toggle('visible', window.scrollY > 400);
+});
+
+/* ============================================================
+   منظومه شمسی فوتر - خورشید پایین + سیاره‌های scroll-reactive
+   ============================================================ */
+function initFooterSolar() {
+  const canvas = document.getElementById('footer-solar-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+
+  const planets = [
+    { name: "CPU",     col: "#FFAA00", r: 7,  orbit: 80,  spd: 0.010, a: 0.4 },
+    { name: "GPU",     col: "#00BBFF", r: 10, orbit: 118, spd: 0.007, a: 2.0 },
+    { name: "RAM",     col: "#00FFCC", r: 5,  orbit: 152, spd: 0.015, a: 0.9 },
+    { name: "مادربرد", col: "#CC44FF", r: 7,  orbit: 188, spd: 0.005, a: 3.4 },
+    { name: "SSD",     col: "#00FF88", r: 5,  orbit: 222, spd: 0.011, a: 0.1 },
+    { name: "پاور",    col: "#FF4466", r: 6,  orbit: 255, spd: 0.004, a: 4.7 }
+  ];
+
+  let scrollBoost = 0;
+  let lastSY = window.scrollY;
+
+  window.addEventListener('scroll', () => {
+    const d = Math.abs(window.scrollY - lastSY);
+    scrollBoost = Math.min(scrollBoost + d * 0.1, 6);
+    lastSY = window.scrollY;
+  });
+
+  function resize() {
+    canvas.width  = canvas.parentElement.offsetWidth  || window.innerWidth;
+    canvas.height = canvas.parentElement.offsetHeight || 210;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  let sunPulse = 0;
+
+  function draw() {
+    const W = canvas.width;
+    const H = canvas.height;
+    scrollBoost *= 0.92;
+    const spd = 1 + scrollBoost;
+    sunPulse += 0.03;
+
+    ctx.clearRect(0, 0, W, H);
+
+    const cx = W / 2;
+    const cy = H + 18;           // خورشید نیمه پنهان پایین
+    const SR = Math.min(W * 0.075, 52);
+
+    /* ---- هاله‌های خورشید ---- */
+    const pulseScale = 1 + Math.sin(sunPulse) * 0.04;
+    for (let i = 4; i >= 1; i--) {
+      const g = ctx.createRadialGradient(cx, cy, SR * 0.4, cx, cy, SR * i * 1.3 * pulseScale);
+      g.addColorStop(0, `rgba(255,160,0,${0.06 / i})`);
+      g.addColorStop(1, 'transparent');
+      ctx.beginPath();
+      ctx.arc(cx, cy, SR * i * 1.3 * pulseScale, 0, Math.PI * 2);
+      ctx.fillStyle = g;
+      ctx.fill();
+    }
+
+    /* ---- خورشید ---- */
+    const sg = ctx.createRadialGradient(cx - SR*.3, cy - SR*.4, 0, cx, cy, SR);
+    sg.addColorStop(0, '#FFFACC');
+    sg.addColorStop(0.35, '#FFD700');
+    sg.addColorStop(0.7,  '#FF8800');
+    sg.addColorStop(1,    '#FF4400');
+    ctx.beginPath();
+    ctx.arc(cx, cy, SR, 0, Math.PI * 2);
+    ctx.fillStyle = sg;
+    ctx.fill();
+
+    /* درخشش روی خورشید */
+    const sh = ctx.createRadialGradient(cx - SR*.35, cy - SR*.45, 0, cx, cy, SR);
+    sh.addColorStop(0, 'rgba(255,255,220,0.55)');
+    sh.addColorStop(0.5, 'transparent');
+    ctx.beginPath();
+    ctx.arc(cx, cy, SR, 0, Math.PI * 2);
+    ctx.fillStyle = sh;
+    ctx.fill();
+
+    /* ---- سیاره‌ها ---- */
+    planets.forEach(p => {
+      p.a += p.spd * spd * 0.45;
+
+      const px = cx + Math.cos(p.a) * p.orbit;
+      const py = cy + Math.sin(p.a) * p.orbit;
+
+      /* فقط نیم‌دایره بالا */
+      if (py > H + p.r) return;
+
+      /* قوس مدار */
+      ctx.beginPath();
+      ctx.arc(cx, cy, p.orbit, Math.PI, 2 * Math.PI);
+      ctx.strokeStyle = 'rgba(120,120,220,0.15)';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      /* glow */
+      const gw = ctx.createRadialGradient(px, py, 0, px, py, p.r * 2.8);
+      gw.addColorStop(0, p.col + 'BB');
+      gw.addColorStop(1, 'transparent');
+      ctx.beginPath();
+      ctx.arc(px, py, p.r * 2.8, 0, Math.PI * 2);
+      ctx.fillStyle = gw;
+      ctx.fill();
+
+      /* سیاره */
+      const pg = ctx.createRadialGradient(px - p.r*.3, py - p.r*.3, 0, px, py, p.r);
+      pg.addColorStop(0, '#FFFFFF99');
+      pg.addColorStop(0.4, p.col);
+      pg.addColorStop(1,   p.col + '88');
+      ctx.beginPath();
+      ctx.arc(px, py, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = pg;
+      ctx.fill();
+
+      /* برچسب */
+      if (py < H - 2) {
+        ctx.save();
+        ctx.globalAlpha = Math.min(1, (H - py) / 30);
+        ctx.fillStyle = 'rgba(255,255,255,0.8)';
+        ctx.font = `bold ${Math.max(9, p.r + 2)}px Vazirmatn,sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.fillText(p.name, px, py - p.r - 5);
+        ctx.restore();
+      }
+    });
+
+    requestAnimationFrame(draw);
+  }
+  draw();
+}
+
+window.addEventListener('load', () => {
+  // تشخیص موبایل
+  const isMobile = window.innerWidth <= 768;
+
+  if (!isMobile && typeof THREE !== 'undefined') {
+    initThreeJS();
+  } else {
+    init2DSolar();
+  }
+
+  buildProductCards();
+  buildDeals();
+  buildReviews();
+  initStars();
+  initStatsCounter();
+  startCountdown();
+  // تاخیر کوتاه تا DOM کاملاً رندر شه
+  setTimeout(initFooterSolar, 200);
+
+  // اضافه کردن کیفرم پلیکیشن برای ریسایز
+  window.addEventListener('resize', () => {
+    if (window.innerWidth <= 768) {
+      document.getElementById('solar-canvas').style.display = 'none';
+      document.getElementById('solar-canvas-2d').style.display = 'block';
+    } else {
+      document.getElementById('solar-canvas').style.display = 'block';
+      document.getElementById('solar-canvas-2d').style.display = 'none';
+    }
+  });
+});
+</script>
+</body>
+</html>
